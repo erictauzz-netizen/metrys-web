@@ -319,7 +319,10 @@ const ALLOWED_ORIGINS = [
 function isOriginAllowed(origin) {
   if (!origin) return false;
   if (ALLOWED_ORIGINS.includes(origin)) return true;
-  return /^https:\/\/metrys-web(-[a-z0-9-]+)?\.vercel\.app$/.test(origin);
+  return (
+    /^https:\/\/metrys-web(-[a-z0-9-]+)?\.vercel\.app$/.test(origin) ||
+    /^https:\/\/metrys-[a-z0-9-]+-erictauzz-3946\.vercel\.app$/.test(origin)
+  );
 }
 
 export default async function handler(req, res) {

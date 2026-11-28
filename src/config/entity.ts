@@ -29,7 +29,7 @@ export const ENTITY_CONFIG: EntityConfig = {
   description:
     'Ecossistema corporativo com inteligência artificial: CRM B2B, Agentes de IA, Automações e Sistemas Sob Medida para acelerar a produtividade da sua empresa.',
   email: 'eric.barbosa@metrys.com.br',
-  phone: '', // Placeholder comercial oficial
+  phone: '+55-71-99170-2563',
   address: {
     country: 'BR',
     locality: 'Brasil',

@@ -20,6 +20,7 @@ export function generateSchemaGraph(route: RouteMeta) {
     },
     description: ENTITY_CONFIG.description,
     email: ENTITY_CONFIG.email,
+    ...(ENTITY_CONFIG.phone ? { telephone: ENTITY_CONFIG.phone } : {}),
     areaServed: 'Brasil',
     knowsAbout: [
       'CRM B2B',
@@ -33,6 +34,7 @@ export function generateSchemaGraph(route: RouteMeta) {
         '@type': 'ContactPoint',
         contactType: 'sales',
         email: ENTITY_CONFIG.email,
+        ...(ENTITY_CONFIG.phone ? { telephone: ENTITY_CONFIG.phone } : {}),
         availableLanguage: ['Portuguese'],
         areaServed: 'BR',
       },
