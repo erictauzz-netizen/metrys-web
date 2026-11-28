@@ -1,4 +1,6 @@
 import { ENTITY_CONFIG } from './entity';
+import { INSTITUTIONAL_ROUTES } from './institutionalRoutes';
+import { BLOG_ROUTES } from '../content/blog/blogRoutes';
 
 export interface RouteSpecification {
   label: string;
@@ -27,36 +29,69 @@ export interface RouteComparison {
   }>;
 }
 
+export type PageKind =
+  | 'home'
+  | 'solution'
+  | 'seguranca-lgpd'
+  | 'sobre'
+  | 'casos'
+  | 'privacidade'
+  | 'termos'
+  | 'blog-index'
+  | 'blog-post'
+  | 'not-found';
+
+export type RouteSchemaType =
+  | 'SoftwareApplication'
+  | 'Service'
+  | 'WebPage'
+  | 'AboutPage'
+  | 'CollectionPage'
+  | 'BlogPosting';
+
 export interface RouteMeta {
   path: string;
+  kind: PageKind;
   title: string;
   description: string;
   canonical: string;
   h1: string;
-  badge: string;
-  answerFirst: string;
-  datePublished: string;
-  dateModified: string;
+  breadcrumbLabel: string;
+  ogType?: 'website' | 'article';
+  badge?: string;
+  answerFirst?: string;
+  datePublished?: string;
+  dateModified?: string;
   pillarKey?: 'crm' | 'ai' | 'flow' | 'systems';
   solutionName?: string;
-  schemaType: 'SoftwareApplication' | 'Service';
+  solutionCategory?: string;
+  blogSlug?: string;
+  authorName?: string;
+  articleSection?: string;
+  keywords?: string[];
+  schemaType?: RouteSchemaType;
   breadcrumbs: Array<{ name: string; url: string }>;
-  features: Array<{ title: string; desc: string }>;
+  features?: Array<{ title: string; desc: string }>;
   especificacoes?: RouteSpecification[];
   integracoes?: RouteIntegrationGroup[];
   coberturaBrasil?: RouteCoverage;
   comparativo?: RouteComparison;
-  sla: string;
+  sla?: string;
+  sitemapPriority?: string;
+  sitemapChangefreq?: 'weekly' | 'monthly';
 }
 
-export const ROUTES: Record<string, RouteMeta> = {
+export const BASE_ROUTES: Record<string, RouteMeta> = {
   '/': {
     path: '/',
+    kind: 'home',
     title: 'METRYS | CRM B2B, IA WhatsApp/Voz, Automações e Software',
     description:
       'Ecossistema corporativo com inteligência artificial: CRM B2B, Agentes de IA, Automações e Software Sob Medida para acelerar a produtividade da sua empresa.',
     canonical: `${ENTITY_CONFIG.domain}/`,
     h1: 'CRM B2B, Agentes de IA para WhatsApp e Voz, Automações e Software Sob Medida.',
+    breadcrumbLabel: 'Início',
+    ogType: 'website',
     badge: 'ECOSSISTEMA CORPORATIVO COM IA',
     answerFirst:
       'A METRYS é uma empresa de tecnologia B2B especializada em inteligência artificial corporativa, CRM para gestão comercial, automação de processos e desenvolvimento de software personalizado. Nossas soluções se integram à infraestrutura e aos ERPs já utilizados por médias e grandes empresas, eliminando retrabalho operacional com implantação assistida e segurança de dados em conformidade com a LGPD.',
@@ -83,17 +118,23 @@ export const ROUTES: Record<string, RouteMeta> = {
       },
     ],
     sla: ENTITY_CONFIG.slas.crmOnboarding,
+    sitemapPriority: '1.0',
+    sitemapChangefreq: 'weekly',
   },
   '/solucoes/crm-b2b': {
     path: '/solucoes/crm-b2b',
+    kind: 'solution',
     title: 'CRM B2B com Inteligência Artificial | METRYS Tecnologia',
     description:
       'Gestão comercial B2B integrada ao WhatsApp e funil Kanban. Previsibilidade de receita, histórico centralizado e follow-up ágil para vendas corporativas.',
     canonical: `${ENTITY_CONFIG.domain}/solucoes/crm-b2b`,
     h1: 'CRM B2B com Inteligência Artificial para Gestão Comercial e Previsibilidade',
+    breadcrumbLabel: 'CRM B2B',
+    ogType: 'website',
     badge: 'MÓDULO COMERCIAL & FUNIL INTELIGENTE',
     pillarKey: 'crm',
     solutionName: 'METRYS CRM B2B',
+    solutionCategory: 'CRM B2B',
     answerFirst:
       'O METRYS CRM B2B é uma plataforma de gestão comercial desenhada para times de vendas consultivas e corporativas. A solução centraliza o pipeline em visão Kanban, registra todo o histórico de conversas e propostas diretamente no WhatsApp e automatiza lembretes de follow-up, evitando a perda de negócios e garantindo previsibilidade de faturamento para a diretoria comercial.',
     datePublished: '2026-11-28',
@@ -181,17 +222,23 @@ export const ROUTES: Record<string, RouteMeta> = {
       ],
     },
     sla: ENTITY_CONFIG.slas.crmOnboarding,
+    sitemapPriority: '0.9',
+    sitemapChangefreq: 'weekly',
   },
   '/solucoes/agentes-ia-whatsapp-voz': {
     path: '/solucoes/agentes-ia-whatsapp-voz',
+    kind: 'solution',
     title: 'Agentes de IA para WhatsApp e Voz | METRYS Tecnologia',
     description:
       'Agentes de IA 24/7 para WhatsApp corporativo e voz. Triagem rápida, qualificação de leads e integração a troncos SIP homologados no Brasil.',
     canonical: `${ENTITY_CONFIG.domain}/solucoes/agentes-ia-whatsapp-voz`,
     h1: 'Agentes de IA para WhatsApp Corporativo e Atendimento por Voz',
+    breadcrumbLabel: 'Agentes de IA',
+    ogType: 'website',
     badge: 'ATENDIMENTO & QUALIFICAÇÃO COM IA',
     pillarKey: 'ai',
     solutionName: 'METRYS Agentes de IA',
+    solutionCategory: 'Agentes de IA',
     answerFirst:
       'Os Agentes de IA da METRYS executam atendimento imediato, triagem técnica e qualificação comercial 24/7 no WhatsApp e telefone. Em voz, a METRYS entrega a camada de software e IA conversacional integrada a operadoras e troncos SIP parceiros homologados pela Anatel no Brasil, com latência média inferior a 2 segundos e agendamento automático.',
     datePublished: '2026-11-28',
@@ -279,17 +326,23 @@ export const ROUTES: Record<string, RouteMeta> = {
       ],
     },
     sla: ENTITY_CONFIG.slas.aiAgentsOnboarding,
+    sitemapPriority: '0.9',
+    sitemapChangefreq: 'weekly',
   },
   '/solucoes/automacoes-integracoes-erp': {
     path: '/solucoes/automacoes-integracoes-erp',
+    kind: 'solution',
     title: 'Automações e Integrações com ERP | METRYS Tecnologia',
     description:
       'Conecte WhatsApp, CRM e sistemas de gestão (Bling, Omie, Totvs, SAP). Automação de faturamento, emissão de notas e conciliação bancária sem erro manual.',
     canonical: `${ENTITY_CONFIG.domain}/solucoes/automacoes-integracoes-erp`,
     h1: 'Automações Corporativas e Integrações Seguras com ERPs',
+    breadcrumbLabel: 'Automações & ERP',
+    ogType: 'website',
     badge: 'INTEGRAÇÃO DE SISTEMAS & WORKFLOWS',
     pillarKey: 'flow',
     solutionName: 'METRYS Automações & Integrações',
+    solutionCategory: 'Automações e Integrações ERP',
     answerFirst:
       'O módulo METRYS Automações conecta sistemas isolados, unificando canais de mensagens, plataformas comerciais e ERPs consolidados como Bling, Omie, Totvs, SAP e RD Station. Elimina a digitação manual de pedidos, automatiza a emissão de notas fiscais e propostas comerciais e executa conciliações financeiras em segundo plano com monitoramento proativo de erros.',
     datePublished: '2026-11-28',
@@ -377,17 +430,23 @@ export const ROUTES: Record<string, RouteMeta> = {
       ],
     },
     sla: ENTITY_CONFIG.slas.automationsOnboarding,
+    sitemapPriority: '0.9',
+    sitemapChangefreq: 'weekly',
   },
   '/solucoes/software-sob-medida': {
     path: '/solucoes/software-sob-medida',
+    kind: 'solution',
     title: 'Software Sob Medida e Sistemas Web | METRYS Tecnologia',
     description:
       'Desenvolvimento de software corporativo sob medida. Arquitetura em nuvem, segurança de dados e entregas por sprints com MVP a partir de 30 a 45 dias úteis.',
     canonical: `${ENTITY_CONFIG.domain}/solucoes/software-sob-medida`,
     h1: 'Desenvolvimento de Software Sob Medida e Sistemas Corporativos',
+    breadcrumbLabel: 'Software Sob Medida',
+    ogType: 'website',
     badge: 'ENGENHARIA DE SOFTWARE & SISTEMAS WEB',
     pillarKey: 'systems',
     solutionName: 'METRYS Software Sob Medida',
+    solutionCategory: 'Desenvolvimento de Software',
     answerFirst:
       'O Software Sob Medida da METRYS desenvolve plataformas digitais, portais B2B e sistemas corporativos moldados às regras da sua operação. A engenharia aplica criptografia AES-256 e TLS 1.3, controle de acessos RBAC, código documentado com propriedade do cliente e entregas por sprints ágeis, com MVP estruturado a partir de 30 a 45 dias úteis.',
     datePublished: '2026-11-28',
@@ -475,5 +534,13 @@ export const ROUTES: Record<string, RouteMeta> = {
       ],
     },
     sla: ENTITY_CONFIG.slas.customSoftwareMvp,
+    sitemapPriority: '0.9',
+    sitemapChangefreq: 'weekly',
   },
+};
+
+export const ROUTES: Record<string, RouteMeta> = {
+  ...BASE_ROUTES,
+  ...INSTITUTIONAL_ROUTES,
+  ...BLOG_ROUTES,
 };

@@ -5,6 +5,7 @@ import { Menu, X, ArrowUpRight, PhoneCall, ChevronDown } from 'lucide-react';
 
 interface NavbarProps {
   onOpenContact: () => void;
+  currentPath?: string;
 }
 
 const SOLUTION_LINKS = [
@@ -14,12 +15,15 @@ const SOLUTION_LINKS = [
   { name: 'Software Sob Medida', desc: 'Sistemas Web & Portais', href: '/solucoes/software-sob-medida' },
 ];
 
-export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
+export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const hoverOpenedAtRef = useRef<number>(0);
+
+  const normalizedPath = currentPath ? (currentPath.replace(/\/+$/, '') || '/') : '';
+  const isHome = normalizedPath === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,11 +34,12 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
   }, []);
 
   const navLinks = [
-    { name: 'Soluções', href: '/#solucoes', hash: '#solucoes', hasDropdown: true },
-    { name: 'Metodologia', href: '/#metodologia', hash: '#metodologia', hasDropdown: false },
-    { name: 'Cenários', href: '/#historias', hash: '#historias', hasDropdown: false },
-    { name: 'Segurança & LGPD', href: '/#seguranca', hash: '#seguranca', hasDropdown: false },
-    { name: 'Dúvidas', href: '/#faq', hash: '#faq', hasDropdown: false },
+    { name: 'Soluções', href: isHome ? '#solucoes' : '/#solucoes', hash: '#solucoes', hasDropdown: true },
+    { name: 'Metodologia', href: isHome ? '#metodologia' : '/#metodologia', hash: '#metodologia', hasDropdown: false },
+    { name: 'Casos', href: '/casos', hash: '', hasDropdown: false },
+    { name: 'Segurança & LGPD', href: '/seguranca-lgpd', hash: '', hasDropdown: false },
+    { name: 'Blog', href: '/blog', hash: '', hasDropdown: false },
+    { name: 'Sobre', href: '/sobre', hash: '', hasDropdown: false },
   ];
 
   useEffect(() => {
@@ -61,23 +66,28 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
   }, []);
 
   const handleHomeSectionClick = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
-    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+    setMobileMenuOpen(false);
+    setSolutionsOpen(false);
+    if (hash && isHome && typeof document !== 'undefined') {
       const target = document.querySelector(hash);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth' });
-        setMobileMenuOpen(false);
-        setSolutionsOpen(false);
       }
     }
   };
 
   const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+    if (isHome && typeof window !== 'undefined') {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  const isLinkActive = (link: { href: string; hash: string }) =>
+    link.hash
+      ? isHome && activeSection === link.hash
+      : normalizedPath === link.href || (link.href === '/blog' && normalizedPath.startsWith('/blog/'));
 
   return (
     <header
@@ -87,19 +97,19 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
           : 'bg-white/80 backdrop-blur-sm border-b border-[#E2E8F0]/70 py-4'
       }`}
     >
-      <div className="max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between">
+      <div className="max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-6 xl:px-12">
+        <div className="flex items-center justify-between gap-3 xl:gap-4">
           {/* Brand Logo */}
-          <div className="flex items-center">
+          <div className="flex items-center flex-shrink-0">
             <a href="/" onClick={handleLogoClick} className="flex items-center">
               <MetrysLogo size="md" />
             </a>
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Navegação Principal" className="hidden lg:flex items-center gap-8">
+          <nav aria-label="Navegação Principal" className="hidden lg:flex items-center gap-3 xl:gap-7">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.hash;
+              const isActive = isLinkActive(link);
               if (link.hasDropdown) {
                 return (
                   <div
@@ -130,7 +140,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
                       <a
                         href={link.href}
                         onClick={(e) => handleHomeSectionClick(e, link.hash)}
-                        className={`text-sm font-semibold transition-colors ${
+                        className={`text-[13px] xl:text-sm font-semibold transition-colors whitespace-nowrap ${
                           isActive ? 'text-[#0A1128]' : 'text-[#475569] hover:text-[#0A1128]'
                         }`}
                       >
@@ -193,7 +203,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleHomeSectionClick(e, link.hash)}
-                  className={`text-sm font-semibold transition-colors py-1 relative ${
+                  className={`text-[13px] xl:text-sm font-semibold transition-colors py-1 relative whitespace-nowrap ${
                     isActive ? 'text-[#0A1128]' : 'text-[#475569] hover:text-[#0A1128]'
                   }`}
                 >
@@ -211,11 +221,11 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
           </nav>
 
           {/* Actions */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
             {/* CTA Agendar Reunião */}
             <button
               onClick={onOpenContact}
-              className="inline-flex items-center gap-1.5 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#0A1128] hover:bg-[#1E2E4A] rounded-lg shadow-sm transition-all active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 xl:px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#0A1128] hover:bg-[#1E2E4A] rounded-lg shadow-sm transition-all active:scale-95 whitespace-nowrap flex-shrink-0"
             >
               <span>Falar com Especialista</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -243,7 +253,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="lg:hidden mt-3 pt-3 pb-4 px-3 bg-white border border-[#E2E8F0] rounded-xl space-y-2 shadow-xl"
+              className="lg:hidden mt-3 pt-3 pb-4 px-3 bg-white border border-[#E2E8F0] rounded-xl space-y-2 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto"
             >
               <div className="pb-2 border-b border-[#E2E8F0] space-y-1">
                 <span className="block px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#475569]">
@@ -261,18 +271,21 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact }) => {
                 ))}
               </div>
 
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleHomeSectionClick(e, link.hash)}
-                  className={`block px-3 py-2.5 text-sm font-semibold rounded-lg transition-colors ${
-                    activeSection === link.hash ? 'bg-[#F1F5F9] text-[#0A1128]' : 'text-[#1E2E4A] hover:bg-[#F1F5F9]'
-                  }`}
-                >
-                  {link.name}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = isLinkActive(link);
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleHomeSectionClick(e, link.hash)}
+                    className={`block px-3 py-2.5 text-sm font-semibold rounded-lg transition-colors ${
+                      isActive ? 'bg-[#F1F5F9] text-[#0A1128]' : 'text-[#1E2E4A] hover:bg-[#F1F5F9]'
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                );
+              })}
               <div className="pt-2 border-t border-[#E2E8F0]">
                 <button
                   onClick={() => {

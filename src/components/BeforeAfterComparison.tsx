@@ -225,6 +225,45 @@ export const BeforeAfterComparison: FC<BeforeAfterComparisonProps> = ({ onCtaCli
           </AnimatePresence>
         </div>
 
+        {/* Semantic HTML Comparison Table */}
+        <div className="mt-10 overflow-x-auto rounded-2xl border border-[#CBD5E1] shadow-sm">
+          <table className="w-full text-left border-collapse bg-white">
+            <caption className="sr-only">
+              Comparativo operacional entre operação manual sem a METRYS e operação integrada com a METRYS
+            </caption>
+            <thead className="bg-[#0A1128] text-white">
+              <tr>
+                <th scope="col" className="px-5 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider">
+                  Dimensão Operacional
+                </th>
+                <th scope="col" className="px-5 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#CBD7E5]">
+                  Sem a METRYS
+                </th>
+                <th scope="col" className="px-5 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-300">
+                  Com a METRYS
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E2E8F0]">
+              {comparisonItems.map((item) => (
+                <tr key={item.title} className="hover:bg-[#F8FAFC] transition-colors">
+                  <th scope="row" className="px-5 py-4 text-xs sm:text-sm font-bold text-[#0A1128] align-top">
+                    {item.title}
+                  </th>
+                  <td className="px-5 py-4 text-xs sm:text-sm text-[#475569] align-top">
+                    <span className="block font-semibold text-rose-800 mb-1">{item.before.metric}</span>
+                    <span>{item.before.text}</span>
+                  </td>
+                  <td className="px-5 py-4 text-xs sm:text-sm text-[#0A1128] align-top bg-emerald-50/40">
+                    <span className="block font-bold text-emerald-900 mb-1">{item.after.metric}</span>
+                    <span className="text-[#334155]">{item.after.text}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
         {/* Human Touch Callout */}
         <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] shadow-card flex flex-col sm:flex-row items-center justify-between gap-6 text-left">
           <div className="space-y-1.5 max-w-2xl">

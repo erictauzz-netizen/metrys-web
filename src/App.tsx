@@ -15,6 +15,9 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { SolutionPage } from './components/SolutionPage';
 import { NotFoundPage } from './components/NotFoundPage';
+import { isInstitutionalKind, renderInstitutionalPage } from './pages/institutional';
+import { BlogIndexPage, BlogPostPage } from './pages/blog';
+import { BLOG_BY_SLUG, BLOG_POSTS } from './content/blog/posts';
 import { ROUTES } from './config/routes';
 import { ENTITY_CONFIG } from './config/entity';
 import { initAttribution, initGa4, updatePillarInterest } from './lib/attribution';
@@ -25,9 +28,9 @@ interface AppProps {
 
 export function App({ initialPath }: AppProps) {
   const [currentPath, setCurrentPath] = useState<string>(() => {
-    if (initialPath) return initialPath.replace(/\/$/, '') || '/';
+    if (initialPath) return initialPath.replace(/\/+$/, '') || '/';
     if (typeof window !== 'undefined') {
-      return window.location.pathname.replace(/\/$/, '') || '/';
+      return window.location.pathname.replace(/\/+$/, '') || '/';
     }
     return '/';
   });
@@ -37,7 +40,7 @@ export function App({ initialPath }: AppProps) {
 
   useEffect(() => {
     // 1. Inicializa atribuição de primeiro toque, UTMs e GA4 no cliente
-    const normalizedPath = window.location.pathname.replace(/\/$/, '') || '/';
+    const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
     const routeMeta = ROUTES[normalizedPath];
     initAttribution(routeMeta?.pillarKey);
     initGa4(ENTITY_CONFIG.gaMeasurementId);
@@ -68,7 +71,7 @@ export function App({ initialPath }: AppProps) {
 
     // 3. Listener para navegação por histórico do navegador (popstate)
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname.replace(/\/$/, '') || '/');
+      setCurrentPath(window.location.pathname.replace(/\/+$/, '') || '/');
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -92,6 +95,8 @@ export function App({ initialPath }: AppProps) {
         const input = targetEl.querySelector<HTMLInputElement>('input[type="text"], input');
         input?.focus({ preventScroll: true });
       }, 450);
+    } else if (typeof window !== 'undefined') {
+      window.location.assign('/#formulario');
     }
   };
 
@@ -115,22 +120,63 @@ export function App({ initialPath }: AppProps) {
     scrollToContact();
   };
 
-  // Roteamento: Caso rota seja uma das 4 páginas de solução
-  if (currentPath !== '/' && ROUTES[currentPath]) {
-    return (
-      <>
-        <Toaster position="top-right" theme="light" richColors />
-        <SolutionPage meta={ROUTES[currentPath]} onOpenContact={scrollToContact} />
-      </>
-    );
-  }
+  const currentRoute = ROUTES[currentPath];
 
-  // Roteamento: Caso rota seja 404
-  if (currentPath === '/404' || (currentPath !== '/' && !ROUTES[currentPath])) {
+  // Roteamento: Caso rota seja 404 ou desconhecida
+  if (currentPath === '/404' || !currentRoute || currentRoute.kind === 'not-found') {
     return (
       <>
         <Toaster position="top-right" theme="light" richColors />
         <NotFoundPage />
+      </>
+    );
+  }
+
+  // Roteamento: Páginas de Solução (/solucoes/*)
+  if (currentRoute.kind === 'solution') {
+    return (
+      <>
+        <Toaster position="top-right" theme="light" richColors />
+        <SolutionPage meta={currentRoute} onOpenContact={scrollToContact} />
+      </>
+    );
+  }
+
+  // Roteamento: Páginas Institucionais, Segurança e Jurídico (R1)
+  if (isInstitutionalKind(currentRoute.kind)) {
+    return (
+      <>
+        <Toaster position="top-right" theme="light" richColors />
+        {renderInstitutionalPage(currentRoute, scrollToContact)}
+      </>
+    );
+  }
+
+  // Roteamento: Hub Editorial (/blog)
+  if (currentRoute.kind === 'blog-index') {
+    return (
+      <>
+        <Toaster position="top-right" theme="light" richColors />
+        <BlogIndexPage meta={currentRoute} posts={BLOG_POSTS} onOpenContact={scrollToContact} />
+      </>
+    );
+  }
+
+  // Roteamento: Artigos Técnicos (/blog/:slug)
+  if (currentRoute.kind === 'blog-post') {
+    const blogPost = currentRoute.blogSlug ? BLOG_BY_SLUG[currentRoute.blogSlug] : undefined;
+    if (!blogPost) {
+      return (
+        <>
+          <Toaster position="top-right" theme="light" richColors />
+          <NotFoundPage />
+        </>
+      );
+    }
+    return (
+      <>
+        <Toaster position="top-right" theme="light" richColors />
+        <BlogPostPage post={blogPost} meta={currentRoute} onOpenContact={scrollToContact} />
       </>
     );
   }
@@ -142,7 +188,7 @@ export function App({ initialPath }: AppProps) {
       <Toaster position="top-right" theme="light" richColors />
 
       {/* Navigation */}
-      <Navbar onOpenContact={scrollToContact} />
+      <Navbar onOpenContact={scrollToContact} currentPath={currentPath} />
 
       {/* Main Content Sections */}
       <main className="flex-1">
@@ -184,7 +230,7 @@ export function App({ initialPath }: AppProps) {
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Footer currentPath={currentPath} />
     </div>
   );
 }
