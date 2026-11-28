@@ -158,6 +158,92 @@ export const Footer: FC<FooterProps> = ({ currentPath }) => {
 
         </div>
 
+        {/* Fase 3 Resources Strip: Ferramentas, Comparativos & Integrações ERP */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-6 border-b border-[#1E2E4A]/80">
+          <div className="space-y-2">
+            <p className="text-[11px] font-display font-bold text-white uppercase tracking-wider">
+              Ferramentas Interativas
+            </p>
+            <ul className="space-y-1.5 text-xs text-[#CBD7E5]">
+              <li>
+                <a href="/ferramentas/calculadora-roi-automacao" className="hover:text-white transition-colors">
+                  Calculadora de ROI de Automação
+                </a>
+              </li>
+              <li>
+                <a href="/ferramentas/diagnostico-ia-empresa" className="hover:text-white transition-colors">
+                  Diagnóstico de IA &amp; CRM B2B
+                </a>
+              </li>
+              <li>
+                <a href="/ferramentas/simulador-agente-ia" className="hover:text-white transition-colors">
+                  Simulador de Agente IA (WhatsApp &amp; Voz)
+                </a>
+              </li>
+              <li>
+                <a href="/ferramentas/fluxo-integracao-interativo" className="hover:text-white transition-colors">
+                  Fluxo Interativo WhatsApp, CRM e ERP
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-[11px] font-display font-bold text-white uppercase tracking-wider">
+              Comparativos Técnicos
+            </p>
+            <ul className="space-y-1.5 text-xs text-[#CBD7E5]">
+              <li>
+                <a
+                  href="/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo"
+                  className="hover:text-white transition-colors"
+                >
+                  METRYS CRM vs. HubSpot, RD, Pipedrive e Kommo
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia"
+                  className="hover:text-white transition-colors"
+                >
+                  METRYS AI vs. Take Blip, Zenvia e Zaia
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/comparativos/software-sob-medida-vs-saas-prateleira"
+                  className="hover:text-white transition-colors"
+                >
+                  Software Sob Medida vs. SaaS de Prateleira
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-[11px] font-display font-bold text-white uppercase tracking-wider">
+              Integrações ERP Dedicadas
+            </p>
+            <ul className="space-y-1.5 text-xs text-[#CBD7E5]">
+              <li>
+                <a href="/integracoes/whatsapp-totvs-protheus" className="hover:text-white transition-colors">
+                  WhatsApp Business API + TOTVS Protheus
+                </a>
+              </li>
+              <li>
+                <a href="/integracoes/whatsapp-omie-bling" className="hover:text-white transition-colors">
+                  WhatsApp Oficial + Omie e Bling ERP
+                </a>
+              </li>
+              <li>
+                <a href="/integracoes/sap-hubspot-rd-station" className="hover:text-white transition-colors">
+                  SAP Business One / S/4HANA + HubSpot e RD
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
         {/* Bottom Bar: Compact */}
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#9FB2C8]">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">

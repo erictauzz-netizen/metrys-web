@@ -16,6 +16,26 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
   const monthlySavings = Math.round(totalHoursSavedPerMonth * hourlyCost);
   const annualSavings = monthlySavings * 12;
 
+  const handleApplyPlan = () => {
+    if (onOpenContactWithValues) {
+      onOpenContactWithValues({
+        employees,
+        hoursSaved: totalHoursSavedPerMonth,
+        savings: monthlySavings,
+      });
+      return;
+    }
+
+    if (typeof window !== 'undefined') {
+      const target = document.getElementById('formulario') || document.getElementById('contato');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.location.assign('/#formulario');
+      }
+    }
+  };
+
   return (
     <section id="simulador" className="py-24 relative bg-white border-b border-[#E2E8F0]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,7 +65,7 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
             {/* Input 1: Employees */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <label className="text-sm font-bold text-[#0A1128]">
+                <label htmlFor="roi-employees" className="text-sm font-bold text-[#0A1128]">
                   Colaboradores na equipe operacional / comercial:
                 </label>
                 <span className="px-3 py-1 rounded-lg bg-[#F1F5F9] text-[#0A1128] font-mono font-bold text-sm border border-[#CBD5E1]">
@@ -53,6 +73,7 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
                 </span>
               </div>
               <input
+                id="roi-employees"
                 type="range"
                 min="2"
                 max="120"
@@ -71,14 +92,15 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
             {/* Input 2: Manual hours */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <label className="text-sm font-bold text-[#0A1128]">
+                <label htmlFor="roi-manual-hours" className="text-sm font-bold text-[#0A1128]">
                   Horas gastas por colaborador em tarefas manuais/semana:
                 </label>
                 <span className="px-3 py-1 rounded-lg bg-[#F1F5F9] text-[#0A1128] font-mono font-bold text-sm border border-[#CBD5E1]">
-                  {manualHoursPerWeek} horas / sem
+                  {manualHoursPerWeek} por semana
                 </span>
               </div>
               <input
+                id="roi-manual-hours"
                 type="range"
                 min="4"
                 max="30"
@@ -88,16 +110,16 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
                 className="w-full h-2 bg-[#E2E8F0] rounded-lg appearance-none cursor-pointer accent-[#0A1128]"
               />
               <div className="flex justify-between text-[11px] text-[#52667D] font-mono">
-                <span>4h (Pouco atrito)</span>
-                <span>16h (Moderado)</span>
-                <span>30h (Gargalo crítico)</span>
+                <span>Baixo (4/sem)</span>
+                <span>Moderado (16/sem)</span>
+                <span>Crítico (30/sem)</span>
               </div>
             </div>
 
             {/* Input 3: Hourly Cost */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <label className="text-sm font-bold text-[#0A1128]">
+                <label htmlFor="roi-hourly-cost" className="text-sm font-bold text-[#0A1128]">
                   Custo médio por hora trabalhada (salário + encargos):
                 </label>
                 <span className="px-3 py-1 rounded-lg bg-[#F1F5F9] text-[#0A1128] font-mono font-bold text-sm border border-[#CBD5E1]">
@@ -105,6 +127,7 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
                 </span>
               </div>
               <input
+                id="roi-hourly-cost"
                 type="range"
                 min="20"
                 max="150"
@@ -123,7 +146,7 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
             <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#52667D] flex items-center gap-2.5">
               <Sparkles className="w-4 h-4 text-[#2A4365] flex-shrink-0" />
               <span>
-                Cálculo calibrado com índice conservador de 70% de tarefas eliminadas via Metrys Automações e Metrys AI.
+                Parâmetro ilustrativo de simulação (fator de eficiência 0,70 sobre a carga manual informada — estimativa matemática sem garantia contratual).
               </span>
             </div>
 
@@ -145,10 +168,10 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
               <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm">
                 <div className="flex items-center gap-2.5">
                   <Clock className="w-5 h-5 text-[#2A4365]" />
-                  <span className="text-xs sm:text-sm font-semibold text-[#52667D]">Tempo poupado no mês</span>
+                  <span className="text-xs sm:text-sm font-semibold text-[#52667D]">Tempo poupado (horas/mês)</span>
                 </div>
                 <span className="text-lg font-mono font-black text-[#0A1128]">
-                  {totalHoursSavedPerMonth.toLocaleString('pt-BR')} horas
+                  {totalHoursSavedPerMonth.toLocaleString('pt-BR')} / mês
                 </span>
               </div>
 
@@ -178,13 +201,8 @@ export const RoiCalculator: FC<RoiCalculatorProps> = ({ onOpenContactWithValues 
             </div>
 
             <button
-              onClick={() =>
-                onOpenContactWithValues?.({
-                  employees,
-                  hoursSaved: totalHoursSavedPerMonth,
-                  savings: monthlySavings,
-                })
-              }
+              type="button"
+              onClick={handleApplyPlan}
               className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#0A1128] hover:bg-[#1E2E4A] transition-all shadow-sm active:scale-95"
             >
               <span>Aplicar Esse Plano na Minha Empresa</span>

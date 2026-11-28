@@ -41,11 +41,33 @@ const BLOG_ARTICLE_ROUTES = [
   '/blog/agentes-ia-voz-whatsapp-atendimento-b2b',
 ];
 
-const CANONICAL_18_ROUTES = [
+const TOOL_ROUTES = [
+  '/ferramentas/calculadora-roi-automacao',
+  '/ferramentas/diagnostico-ia-empresa',
+  '/ferramentas/simulador-agente-ia',
+  '/ferramentas/fluxo-integracao-interativo',
+];
+
+const COMPARISON_ROUTES = [
+  '/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo',
+  '/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia',
+  '/comparativos/software-sob-medida-vs-saas-prateleira',
+];
+
+const INTEGRATION_ROUTES = [
+  '/integracoes/whatsapp-totvs-protheus',
+  '/integracoes/whatsapp-omie-bling',
+  '/integracoes/sap-hubspot-rd-station',
+];
+
+const CANONICAL_28_ROUTES = [
   ...PHASE_1_ROUTES,
   ...R1_ROUTES,
   '/blog',
   ...BLOG_ARTICLE_ROUTES,
+  ...TOOL_ROUTES,
+  ...COMPARISON_ROUTES,
+  ...INTEGRATION_ROUTES,
 ];
 
 const HYDRATION_ERROR_REGEX = /Hydration failed|did not match|There was an error while hydrating/i;
@@ -328,7 +350,7 @@ async function run() {
   const options = parseCliArgs(process.argv.slice(2));
   const isRemoteHttps = options.baseUrl.startsWith('https://');
   const shouldCheckDist = !isRemoteHttps || options.checkDist;
-  const activeCanonicalRoutes = options.smoke ? PHASE_1_ROUTES : CANONICAL_18_ROUTES;
+  const activeCanonicalRoutes = options.smoke ? PHASE_1_ROUTES : CANONICAL_28_ROUTES;
 
   let previewServer = null;
   let browser = null;
@@ -399,10 +421,10 @@ async function run() {
           );
           const entries = parseSitemapEntries(distSitemap);
           assert(
-            entries.length === CANONICAL_18_ROUTES.length,
-            `Expected ${CANONICAL_18_ROUTES.length} URLs in sitemap.xml, found ${entries.length}`
+            entries.length === CANONICAL_28_ROUTES.length,
+            `Expected ${CANONICAL_28_ROUTES.length} URLs in sitemap.xml, found ${entries.length}`
           );
-          const expectedLocs = new Set(CANONICAL_18_ROUTES.map((r) => `${PROD_ORIGIN}${r}`));
+          const expectedLocs = new Set(CANONICAL_28_ROUTES.map((r) => `${PROD_ORIGIN}${r}`));
           const actualLocs = new Set(entries.map((e) => e.loc));
           for (const expectedLoc of expectedLocs) {
             assert(actualLocs.has(expectedLoc), `sitemap.xml missing canonical URL ${expectedLoc}`);
@@ -428,7 +450,7 @@ async function run() {
         if (!options.smoke) {
           const llmsText = fs.readFileSync(llmsPath, 'utf8');
           const llmsFullText = fs.readFileSync(llmsFullPath, 'utf8');
-          for (const route of CANONICAL_18_ROUTES) {
+          for (const route of CANONICAL_28_ROUTES) {
             const fullUrl = `${PROD_ORIGIN}${route}`;
             assert(llmsText.includes(fullUrl), `dist/llms.txt missing canonical URL ${fullUrl}`);
             assert(llmsFullText.includes(fullUrl), `dist/llms-full.txt missing canonical URL ${fullUrl}`);
@@ -468,10 +490,10 @@ async function run() {
       const sitemapEntries = parseSitemapEntries(sitemapText);
       if (!options.smoke) {
         assert(
-          sitemapEntries.length === CANONICAL_18_ROUTES.length,
-          `HTTP /sitemap.xml expected ${CANONICAL_18_ROUTES.length} entries, got ${sitemapEntries.length}`
+          sitemapEntries.length === CANONICAL_28_ROUTES.length,
+          `HTTP /sitemap.xml expected ${CANONICAL_28_ROUTES.length} entries, got ${sitemapEntries.length}`
         );
-        for (const route of CANONICAL_18_ROUTES) {
+        for (const route of CANONICAL_28_ROUTES) {
           const expected = `${PROD_ORIGIN}${route}`;
           assert(
             sitemapEntries.some((entry) => entry.loc === expected),
@@ -491,7 +513,7 @@ async function run() {
       assert(llmsFullText.includes('METRYS'), '/llms-full.txt missing METRYS');
 
       if (!options.smoke) {
-        for (const route of CANONICAL_18_ROUTES) {
+        for (const route of CANONICAL_28_ROUTES) {
           assert(llmsText.includes(`${PROD_ORIGIN}${route}`), `HTTP /llms.txt missing ${PROD_ORIGIN}${route}`);
           assert(llmsFullText.includes(`${PROD_ORIGIN}${route}`), `HTTP /llms-full.txt missing ${PROD_ORIGIN}${route}`);
         }
@@ -527,7 +549,8 @@ async function run() {
         );
 
         const ogType = findMetaContent(metaTags, 'property', 'og:type');
-        const expectedOgType = route.startsWith('/blog/') ? 'article' : 'website';
+        const expectedOgType =
+          route.startsWith('/blog/') || route.startsWith('/comparativos/') ? 'article' : 'website';
         assert(ogType === expectedOgType, `${route}: expected og:type="${expectedOgType}", got "${ogType}"`);
 
         const ogImage = findMetaContent(metaTags, 'property', 'og:image') || '';

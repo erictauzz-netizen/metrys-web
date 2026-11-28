@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, type FC } from 'react';
-import { Bot, Send, User, RefreshCw, CheckCircle2 } from 'lucide-react';
+import { Bot, Send, User, RefreshCw, CheckCircle2, ArrowRight } from 'lucide-react';
 
 interface Message {
   id: string;
@@ -8,12 +8,28 @@ interface Message {
   time: string;
   meta?: {
     actionTaken?: string;
-    confidence?: number;
     latencyMs?: number;
   };
 }
 
-export const AiPlayground: FC = () => {
+interface AiPlaygroundProps {
+  onOpenContact?: (notes?: string) => void;
+}
+
+const SAMPLE_LATENCIES = [34, 41, 38, 44] as const;
+
+function getCurrentTimeLabel(): string {
+  try {
+    return new Intl.DateTimeFormat('pt-BR', {
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date());
+  } catch {
+    return '11:00';
+  }
+}
+
+export const AiPlayground: FC<AiPlaygroundProps> = ({ onOpenContact }) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -22,14 +38,16 @@ export const AiPlayground: FC = () => {
       time: '11:00',
       meta: {
         actionTaken: 'Atendimento inicial iniciado',
-        confidence: 99.8,
         latencyMs: 34,
       },
     },
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [lastScenarioLabel, setLastScenarioLabel] = useState('');
   const chatBottomRef = useRef<HTMLDivElement>(null);
+  const msgCounterRef = useRef(2);
+  const latencyIndexRef = useRef(0);
 
   const predefinedScenarios = [
     {
@@ -44,21 +62,30 @@ export const AiPlayground: FC = () => {
       label: 'Segurança de Dados / LGPD',
       prompt: 'Os dados confidenciais dos nossos clientes são compartilhados para treinar IAs públicas?',
     },
+    {
+      label: 'Atendimento por Voz & URA IA (SIP/WebRTC)',
+      prompt: 'Como funciona o atendimento por voz com áudios PTT no WhatsApp e URA IA via SIP ou WebRTC na LGPD?',
+    },
   ];
 
   useEffect(() => {
     chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
-  const handleSend = (textToSend?: string) => {
+  const handleSend = (textToSend?: string, scenarioLabel?: string) => {
     const text = (textToSend || inputValue).trim();
     if (!text) return;
 
+    if (scenarioLabel) {
+      setLastScenarioLabel(scenarioLabel);
+    }
+
+    msgCounterRef.current += 1;
     const userMsg: Message = {
-      id: Date.now().toString(),
+      id: `user-${msgCounterRef.current}`,
       sender: 'user',
       text,
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      time: getCurrentTimeLabel(),
     };
 
     setMessages((prev) => [...prev, userMsg]);
@@ -68,11 +95,26 @@ export const AiPlayground: FC = () => {
     setTimeout(() => {
       let reply = '';
       let action = 'Resposta gerada';
-      let latency = Math.floor(Math.random() * 20) + 28;
+      const latency = SAMPLE_LATENCIES[latencyIndexRef.current % SAMPLE_LATENCIES.length];
+      latencyIndexRef.current += 1;
 
       const lower = text.toLowerCase();
 
-      if (lower.includes('lead') || lower.includes('whatsapp') || lower.includes('vendas') || lower.includes('distribuidora')) {
+      if (
+        lower.includes('voz') ||
+        lower.includes('ura') ||
+        lower.includes('sip') ||
+        lower.includes('webrtc') ||
+        lower.includes('ptt') ||
+        lower.includes('áudio') ||
+        lower.includes('audio') ||
+        lower.includes('chamada') ||
+        lower.includes('ligaç')
+      ) {
+        reply =
+          'No módulo METRYS AI de Voz & URA IA, atendemos mensagens de voz PTT no WhatsApp em formato .ogg/Opus, chamadas pela WhatsApp Business Calling API (WebRTC) e troncos SIP com STIR/SHAKEN operados via parceiros homologados pela Anatel. Todo o fluxo segue a LGPD Art. 11 sem coleta ou armazenamento de voiceprint biométrico por padrão, gravando o resumo estruturado direto no CRM.';
+        action = 'Orquestração de Voz IA (SIP/WebRTC & LGPD)';
+      } else if (lower.includes('lead') || lower.includes('whatsapp') || lower.includes('vendas') || lower.includes('distribuidora')) {
         reply =
           'Entendido! No seu cenário, conectamos o METRYS AI ao seu WhatsApp oficial. O agente atende instantaneamente, realiza a triagem com perguntas de qualificação e insere o lead classificado diretamente no METRYS CRM. Se o lead for qualificado, a IA dispara o link da agenda do seu vendedor e envia follow-ups automáticos caso ele não responda.';
         action = 'Triagem de Lead + Registro no Metrys CRM';
@@ -86,18 +128,18 @@ export const AiPlayground: FC = () => {
         action = 'Protocolo de Isolamento Zero-Data-Leak';
       } else {
         reply =
-          `Compreendido. Para resolver esse ponto na sua operação, compomos um fluxo unificado entre METRYS AI e METRYS SOB MEDIDA. Nossos agentes executam tarefas com base estrita nos seus manuais operacionais e parâmetros de negócio, sem improvisos.`;
+          'Compreendido. Para resolver esse ponto na sua operação, compomos um fluxo unificado entre METRYS AI e METRYS SOB MEDIDA. Nossos agentes executam tarefas com base estrita nos seus manuais operacionais e parâmetros de negócio, sem improvisos.';
         action = 'Análise de Requisitos Concluída';
       }
 
+      msgCounterRef.current += 1;
       const aiMsg: Message = {
-        id: (Date.now() + 1).toString(),
+        id: `ai-${msgCounterRef.current}`,
         sender: 'ai',
         text: reply,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        time: getCurrentTimeLabel(),
         meta: {
           actionTaken: action,
-          confidence: 99.4,
           latencyMs: latency,
         },
       };
@@ -108,6 +150,7 @@ export const AiPlayground: FC = () => {
   };
 
   const handleResetChat = () => {
+    setLastScenarioLabel('');
     setMessages([
       {
         id: '1',
@@ -116,11 +159,30 @@ export const AiPlayground: FC = () => {
         time: '11:00',
         meta: {
           actionTaken: 'Atendimento inicial iniciado',
-          confidence: 99.8,
           latencyMs: 34,
         },
       },
     ]);
+  };
+
+  const handleContactCta = () => {
+    const contextNote = lastScenarioLabel
+      ? `Simulei o cenário "${lastScenarioLabel}" no Playground METRYS AI e gostaria de implantar um agente de IA na minha operação.`
+      : 'Testei o simulador METRYS AI e gostaria de solicitar um agente de IA para WhatsApp e Voz na minha operação.';
+
+    if (onOpenContact) {
+      onOpenContact(contextNote);
+      return;
+    }
+
+    if (typeof window !== 'undefined') {
+      const target = document.getElementById('formulario') || document.getElementById('contato');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.location.assign('/#formulario');
+      }
+    }
   };
 
   return (
@@ -157,23 +219,26 @@ export const AiPlayground: FC = () => {
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={handleResetChat}
                   className="p-1.5 rounded-lg text-[#52667D] hover:text-[#0A1128] hover:bg-[#E2E8F0] transition-colors"
                   title="Reiniciar conversa"
+                  aria-label="Reiniciar conversa"
                 >
                   <RefreshCw className="w-4 h-4" />
                 </button>
               </div>
 
               <div>
-                <h4 className="text-[11px] font-bold text-[#52667D] uppercase tracking-wider font-mono mb-2.5">
+                <h3 className="text-[11px] font-bold text-[#52667D] uppercase tracking-wider font-mono mb-2.5">
                   Cenários Rápidos:
-                </h4>
+                </h3>
                 <div className="space-y-2">
                   {predefinedScenarios.map((sc, i) => (
                     <button
+                      type="button"
                       key={i}
-                      onClick={() => handleSend(sc.prompt)}
+                      onClick={() => handleSend(sc.prompt, sc.label)}
                       className="w-full text-left p-3 rounded-xl bg-white hover:bg-[#F1F5F9] border border-[#E2E8F0] hover:border-[#CBD5E1] text-xs text-[#0A1128] transition-all shadow-sm"
                     >
                       <span className="font-bold text-[#0A1128] block mb-0.5">{sc.label}</span>
@@ -201,18 +266,36 @@ export const AiPlayground: FC = () => {
             </div>
 
             {/* Human in the loop assistant photo */}
-            <div className="bg-white p-3 rounded-xl border border-[#E2E8F0] flex items-center gap-3 shadow-sm text-left">
-              <img
-                src="/images/consultant-advisor.jpg"
-                alt="Consultora e copiloto Metrys"
-                className="w-10 h-10 rounded-full object-cover border border-[#CBD5E1] flex-shrink-0"
-              />
-              <div>
-                <span className="text-xs font-bold text-[#0A1128] block">Copiloto da sua Equipe</span>
-                <span className="text-[10px] text-[#52667D] leading-tight block">
-                  Apoia seus profissionais com respostas sob medida, sem improvisos.
-                </span>
+            <div className="space-y-3">
+              <div className="bg-white p-3 rounded-xl border border-[#E2E8F0] flex items-center gap-3 shadow-sm text-left">
+                <picture className="flex-shrink-0">
+                  <source srcSet="/images/consultant-advisor.webp" type="image/webp" />
+                  <img
+                    src="/images/consultant-advisor.jpg"
+                    alt="Consultora e copiloto Metrys"
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-10 h-10 rounded-full object-cover border border-[#CBD5E1] flex-shrink-0"
+                  />
+                </picture>
+                <div>
+                  <span className="text-xs font-bold text-[#0A1128] block">Copiloto da sua Equipe</span>
+                  <span className="text-[10px] text-[#52667D] leading-tight block">
+                    Apoia seus profissionais com respostas sob medida, sem improvisos.
+                  </span>
+                </div>
               </div>
+
+              <button
+                type="button"
+                onClick={handleContactCta}
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#0A1128] hover:bg-[#1E2E4A] transition-all shadow-sm active:scale-95"
+              >
+                <span>Solicitar Agente de IA na Minha Operação</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
 

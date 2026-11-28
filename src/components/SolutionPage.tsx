@@ -32,6 +32,105 @@ function formatDateBr(isoDate: string): string {
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
+const PILLAR_RELATED_RESOURCES: Record<
+  'crm' | 'ai' | 'flow' | 'systems',
+  Array<{ href: string; label: string; category: string }>
+> = {
+  crm: [
+    {
+      href: '/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo',
+      label: 'METRYS CRM vs. HubSpot, RD Station, Pipedrive e Kommo',
+      category: 'Comparativo',
+    },
+    {
+      href: '/integracoes/sap-hubspot-rd-station',
+      label: 'Integração SAP, HubSpot e RD Station',
+      category: 'Integração ERP',
+    },
+    {
+      href: '/ferramentas/diagnostico-ia-empresa',
+      label: 'Diagnóstico Interativo de IA & CRM B2B',
+      category: 'Ferramenta',
+    },
+    {
+      href: '/ferramentas/calculadora-roi-automacao',
+      label: 'Calculadora de ROI de Automação',
+      category: 'Ferramenta',
+    },
+  ],
+  ai: [
+    {
+      href: '/ferramentas/simulador-agente-ia',
+      label: 'Simulador de Agente de IA (WhatsApp & Voz SIP/WebRTC)',
+      category: 'Ferramenta',
+    },
+    {
+      href: '/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia',
+      label: 'METRYS AI vs. Take Blip, Zenvia e Zaia',
+      category: 'Comparativo',
+    },
+    {
+      href: '/ferramentas/diagnostico-ia-empresa',
+      label: 'Diagnóstico Interativo de IA B2B',
+      category: 'Ferramenta',
+    },
+    {
+      href: '/integracoes/whatsapp-totvs-protheus',
+      label: 'Integração WhatsApp + TOTVS Protheus',
+      category: 'Integração ERP',
+    },
+  ],
+  flow: [
+    {
+      href: '/integracoes/whatsapp-totvs-protheus',
+      label: 'Integração WhatsApp + TOTVS Protheus',
+      category: 'Integração ERP',
+    },
+    {
+      href: '/integracoes/whatsapp-omie-bling',
+      label: 'Integração WhatsApp + Omie e Bling ERP',
+      category: 'Integração ERP',
+    },
+    {
+      href: '/integracoes/sap-hubspot-rd-station',
+      label: 'Integração SAP + HubSpot e RD Station',
+      category: 'Integração ERP',
+    },
+    {
+      href: '/ferramentas/fluxo-integracao-interativo',
+      label: 'Fluxo Interativo WhatsApp, CRM e ERP',
+      category: 'Ferramenta',
+    },
+    {
+      href: '/ferramentas/calculadora-roi-automacao',
+      label: 'Calculadora de ROI de Automação',
+      category: 'Ferramenta',
+    },
+  ],
+  systems: [
+    {
+      href: '/comparativos/software-sob-medida-vs-saas-prateleira',
+      label: 'Software Sob Medida vs. SaaS de Prateleira',
+      category: 'Comparativo',
+    },
+    {
+      href: '/ferramentas/diagnostico-ia-empresa',
+      label: 'Diagnóstico Interativo B2B',
+      category: 'Ferramenta',
+    },
+    {
+      href: '/ferramentas/calculadora-roi-automacao',
+      label: 'Calculadora de ROI de Automação',
+      category: 'Ferramenta',
+    },
+    {
+      href: '/integracoes/sap-hubspot-rd-station',
+      label: 'Integração SAP, HubSpot e RD Station',
+      category: 'Integração ERP',
+    },
+  ],
+};
+
 export const SolutionPage: FC<SolutionPageProps> = ({ meta }) => {
   const scrollToContact = () => {
     const el = document.getElementById('formulario') || document.getElementById('contato');
@@ -67,9 +166,11 @@ export const SolutionPage: FC<SolutionPageProps> = ({ meta }) => {
     }
   };
 
+  const relatedResources = meta.pillarKey ? PILLAR_RELATED_RESOURCES[meta.pillarKey] : [];
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0A1128] flex flex-col font-sans selection:bg-[#0A1128] selection:text-white">
-      <Navbar onOpenContact={scrollToContact} />
+      <Navbar onOpenContact={scrollToContact} currentPath={meta.path} />
 
       <main className="flex-1 pt-24 pb-16">
         {/* Breadcrumb Navigation & Freshness Date */}
@@ -336,6 +437,43 @@ export const SolutionPage: FC<SolutionPageProps> = ({ meta }) => {
           </section>
         )}
 
+        {/* Related Tools, Comparisons & ERP Integrations */}
+        {relatedResources.length > 0 && (
+          <section className="py-12 bg-white border-b border-[#E2E8F0]">
+            <div className="max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 space-y-6">
+              <div className="max-w-3xl space-y-2">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#0A1128] tracking-tight">
+                  Ferramentas, Comparativos e Integrações Relacionadas
+                </h2>
+                <p className="text-sm sm:text-base text-[#475569]">
+                  Aprofunde a avaliação técnica deste módulo com simuladores interativos, matrizes comparativas e arquiteturas de integração.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {relatedResources.map((res) => (
+                  <a
+                    key={res.href}
+                    href={res.href}
+                    className="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0A1128] transition-colors flex flex-col justify-between space-y-3"
+                  >
+                    <div className="space-y-2">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[#CBD5E1] text-[10px] font-bold uppercase tracking-wider text-[#1E2E4A]">
+                        {res.category}
+                      </span>
+                      <p className="text-sm font-bold text-[#0A1128] leading-snug">{res.label}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E2E4A]">
+                      <span>Acessar página</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Ecosystem Logos */}
         <PartnerLogos />
 
@@ -353,7 +491,7 @@ export const SolutionPage: FC<SolutionPageProps> = ({ meta }) => {
         />
       </main>
 
-      <Footer />
+      <Footer currentPath={meta.path} />
     </div>
   );
 };

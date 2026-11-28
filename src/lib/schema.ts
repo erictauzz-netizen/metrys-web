@@ -201,6 +201,72 @@ export function generateSchemaGraph(route: RouteMeta, options?: SchemaGraphOptio
     });
   }
 
+  if (route.kind === 'tool') {
+    entities.push({
+      '@type': 'WebApplication',
+      '@id': `${route.canonical}#webapp`,
+      name: route.solutionName ?? route.h1,
+      description: route.answerFirst || route.description,
+      url: route.canonical,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      inLanguage: 'pt-BR',
+      provider: {
+        '@id': `${ENTITY_CONFIG.domain}/#organization`,
+      },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'BRL',
+        availability: 'https://schema.org/OnlineOnly',
+        description: 'Ferramenta interativa gratuita para simulação e diagnóstico B2B.',
+      },
+    });
+  }
+
+  if (route.kind === 'comparison') {
+    entities.push({
+      '@type': 'TechArticle',
+      '@id': `${route.canonical}#article`,
+      headline: route.h1,
+      description: route.answerFirst || route.description,
+      url: route.canonical,
+      mainEntityOfPage: {
+        '@id': `${route.canonical}#webpage`,
+      },
+      datePublished: route.datePublished ?? '2026-11-28',
+      dateModified: route.dateModified ?? '2026-11-28',
+      inLanguage: 'pt-BR',
+      author: {
+        '@type': 'Organization',
+        name: route.authorName ?? 'Equipe de Engenharia METRYS',
+        url: `${ENTITY_CONFIG.domain}/sobre`,
+      },
+      publisher: {
+        '@id': `${ENTITY_CONFIG.domain}/#organization`,
+      },
+      image: `${ENTITY_CONFIG.domain}/images/og-metrys-1200x630.jpg`,
+      ...(route.keywords && route.keywords.length > 0 ? { keywords: route.keywords } : {}),
+    });
+  }
+
+  if (route.kind === 'integration') {
+    entities.push({
+      '@type': 'Service',
+      '@id': `${route.canonical}#service`,
+      name: route.solutionName ?? route.h1,
+      serviceType: route.solutionCategory ?? 'Integração Corporativa de Sistemas e ERPs',
+      url: route.canonical,
+      provider: {
+        '@id': `${ENTITY_CONFIG.domain}/#organization`,
+      },
+      areaServed: {
+        '@type': 'Country',
+        name: 'Brazil',
+      },
+      description: route.answerFirst || route.description,
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': entities,

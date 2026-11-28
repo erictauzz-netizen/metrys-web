@@ -113,6 +113,7 @@ export const CompanyDiagnostic: FC<CompanyDiagnosticProps> = ({ onRecommendation
                   <div className="grid grid-cols-1 gap-3">
                     {bottlenecks.map((item) => (
                       <button
+                        type="button"
                         key={item.id}
                         onClick={() => {
                           setBottleneck(item.id);
@@ -137,6 +138,7 @@ export const CompanyDiagnostic: FC<CompanyDiagnosticProps> = ({ onRecommendation
                     {['De 1 a 10 colaboradores', 'De 11 a 50 colaboradores', 'De 51 a 200 colaboradores', 'Acima de 200 colaboradores'].map(
                       (size) => (
                         <button
+                          type="button"
                           key={size}
                           onClick={() => {
                             setTeamSize(size);
@@ -166,6 +168,7 @@ export const CompanyDiagnostic: FC<CompanyDiagnosticProps> = ({ onRecommendation
                       'E-mail e Propostas Comerciais',
                     ].map((chan) => (
                       <button
+                        type="button"
                         key={chan}
                         onClick={() => handleFinish(chan)}
                         className="p-4 rounded-xl text-center bg-white hover:bg-[#F1F5F9] border border-[#E2E8F0] hover:border-[#0A1128] text-sm font-semibold text-[#0A1128] transition-all shadow-sm"
@@ -187,6 +190,7 @@ export const CompanyDiagnostic: FC<CompanyDiagnosticProps> = ({ onRecommendation
                   <span>Diagnóstico Concluído com Sucesso</span>
                 </div>
                 <button
+                  type="button"
                   onClick={handleReset}
                   className="flex items-center gap-1.5 text-xs text-[#52667D] hover:text-[#0A1128]"
                 >
@@ -221,6 +225,7 @@ export const CompanyDiagnostic: FC<CompanyDiagnosticProps> = ({ onRecommendation
               </div>
 
               <button
+                type="button"
                 onClick={() => onRecommendationSelect(selectedBottleneckObj.recommendation)}
                 className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-xl font-bold text-sm uppercase tracking-wider text-white bg-[#0A1128] hover:bg-[#1E2E4A] transition-all shadow-sm active:scale-95"
               >

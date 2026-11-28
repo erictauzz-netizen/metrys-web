@@ -17,6 +17,9 @@ import { SolutionPage } from './components/SolutionPage';
 import { NotFoundPage } from './components/NotFoundPage';
 import { isInstitutionalKind, renderInstitutionalPage } from './pages/institutional';
 import { BlogIndexPage, BlogPostPage } from './pages/blog';
+import { ToolPage } from './pages/tools';
+import { ComparisonPage } from './pages/comparisons';
+import { IntegrationPage } from './pages/integrations';
 import { BLOG_BY_SLUG, BLOG_POSTS } from './content/blog/posts';
 import { ROUTES } from './config/routes';
 import { ENTITY_CONFIG } from './config/entity';
@@ -177,6 +180,36 @@ export function App({ initialPath }: AppProps) {
       <>
         <Toaster position="top-right" theme="light" richColors />
         <BlogPostPage post={blogPost} meta={currentRoute} onOpenContact={scrollToContact} />
+      </>
+    );
+  }
+
+  // Roteamento: Ferramentas Interativas (/ferramentas/*)
+  if (currentRoute.kind === 'tool') {
+    return (
+      <>
+        <Toaster position="top-right" theme="light" richColors />
+        <ToolPage meta={currentRoute} />
+      </>
+    );
+  }
+
+  // Roteamento: Comparativos Técnicos B2B (/comparativos/*)
+  if (currentRoute.kind === 'comparison') {
+    return (
+      <>
+        <Toaster position="top-right" theme="light" richColors />
+        <ComparisonPage meta={currentRoute} />
+      </>
+    );
+  }
+
+  // Roteamento: Integrações ERP Dedicadas (/integracoes/*)
+  if (currentRoute.kind === 'integration') {
+    return (
+      <>
+        <Toaster position="top-right" theme="light" richColors />
+        <IntegrationPage meta={currentRoute} />
       </>
     );
   }

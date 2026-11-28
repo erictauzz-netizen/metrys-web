@@ -1,7 +1,11 @@
 import { useState, type FC } from 'react';
 import { ArrowRight, Bot, CheckCircle, GitMerge, Laptop, MessageSquare, Sparkles, TrendingUp, Zap } from 'lucide-react';
 
-export const WorkflowInteractive: FC = () => {
+interface WorkflowInteractiveProps {
+  onOpenContact?: (notes?: string) => void;
+}
+
+export const WorkflowInteractive: FC<WorkflowInteractiveProps> = ({ onOpenContact }) => {
   const [activeStep, setActiveStep] = useState(0);
 
   const steps = [
@@ -101,6 +105,7 @@ export const WorkflowInteractive: FC = () => {
             const isSelected = activeStep === st.id;
             return (
               <button
+                type="button"
                 key={st.id}
                 onClick={() => setActiveStep(st.id)}
                 className={`p-4 rounded-xl text-left transition-all duration-200 border ${
@@ -151,14 +156,44 @@ export const WorkflowInteractive: FC = () => {
               {current.summary}
             </p>
 
-            <div className="pt-2 flex items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
+                type="button"
                 onClick={() => setActiveStep((prev) => (prev + 1) % steps.length)}
                 className="inline-flex items-center gap-2 text-xs font-bold text-white bg-[#0A1128] hover:bg-[#1E2E4A] px-5 py-3 rounded-xl transition-all shadow-sm"
               >
                 <span>Avançar para o Próximo Passo</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const note = `Analisei o fluxo interativo na etapa "${current.title}" e gostaria de solicitar uma integração integrada para minha operação.`;
+                  if (onOpenContact) {
+                    onOpenContact(note);
+                    return;
+                  }
+                  if (typeof window !== 'undefined') {
+                    const target = document.getElementById('formulario') || document.getElementById('contato');
+                    if (target) {
+                      target.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                      window.location.assign('/#formulario');
+                    }
+                  }
+                }}
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#0A1128] bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#CBD5E1] px-5 py-3 rounded-xl transition-all"
+              >
+                <span>Solicitar Fluxo Integrado</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <a
+                href="/solucoes/automacoes-integracoes-erp"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E2E4A] hover:text-[#0A1128] underline underline-offset-4 px-2 py-2"
+              >
+                <span>Ver Automações &amp; Integrações ERP</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
 

@@ -25,10 +25,7 @@ const TEXT_EXTENSIONS = new Set([
 
 const CODE_COPY_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs']);
 
-const LEGACY_UNMOUNTED_FILES = new Set([
-  'src/components/RoiCalculator.tsx',
-  'src/components/BrandSignatureBanner.tsx',
-]);
+const LEGACY_UNMOUNTED_FILES = new Set([]);
 
 const ZERO_TOLERANCE_RULES = [
   {
