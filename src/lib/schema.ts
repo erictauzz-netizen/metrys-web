@@ -1,7 +1,13 @@
 import { ENTITY_CONFIG } from '../config/entity';
 import type { RouteMeta } from '../config/routes';
+import type { BlogPost } from '../content/blog/types';
 
-export function generateSchemaGraph(route: RouteMeta) {
+export interface SchemaGraphOptions {
+  blogPost?: BlogPost;
+  blogPosts?: BlogPost[];
+}
+
+export function generateSchemaGraph(route: RouteMeta, options?: SchemaGraphOptions) {
   const isHome = route.path === '/';
 
   const organizationEntity = {
@@ -10,6 +16,7 @@ export function generateSchemaGraph(route: RouteMeta) {
     name: ENTITY_CONFIG.legalName,
     alternateName: ENTITY_CONFIG.name,
     url: ENTITY_CONFIG.domain,
+    publishingPrinciples: `${ENTITY_CONFIG.domain}/seguranca-lgpd`,
     logo: {
       '@type': 'ImageObject',
       '@id': `${ENTITY_CONFIG.domain}/#logo`,
@@ -65,29 +72,67 @@ export function generateSchemaGraph(route: RouteMeta) {
     })),
   };
 
-  const webPageEntity = {
-    '@type': 'WebPage',
-    '@id': `${route.canonical}#webpage`,
-    url: route.canonical,
-    name: route.title,
-    description: route.description,
-    isPartOf: {
-      '@id': `${ENTITY_CONFIG.domain}/#website`,
-    },
-    about: {
-      '@id': `${ENTITY_CONFIG.domain}/#organization`,
-    },
-    breadcrumb: {
-      '@id': `${route.canonical}#breadcrumb`,
-    },
-    datePublished: route.datePublished || '2026-11-28',
-    dateModified: route.dateModified || '2026-11-28',
-    inLanguage: 'pt-BR',
-  };
+  const blogPosts = options?.blogPosts ?? [];
 
-  const entities: any[] = [organizationEntity, webSiteEntity, breadcrumbsEntity, webPageEntity];
+  const webPageEntity =
+    route.kind === 'blog-index'
+      ? {
+          '@type': 'CollectionPage',
+          '@id': `${route.canonical}#collectionpage`,
+          url: route.canonical,
+          name: route.title,
+          description: route.description,
+          isPartOf: {
+            '@id': `${ENTITY_CONFIG.domain}/#website`,
+          },
+          about: {
+            '@id': `${ENTITY_CONFIG.domain}/#organization`,
+          },
+          breadcrumb: {
+            '@id': `${route.canonical}#breadcrumb`,
+          },
+          datePublished: route.datePublished || '2026-11-28',
+          dateModified: route.dateModified || '2026-11-28',
+          inLanguage: 'pt-BR',
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: blogPosts.map((post, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              url: `${ENTITY_CONFIG.domain}${post.path}`,
+              name: post.title,
+            })),
+          },
+        }
+      : {
+          '@type': route.kind === 'sobre' ? 'AboutPage' : 'WebPage',
+          '@id': `${route.canonical}#webpage`,
+          url: route.canonical,
+          name: route.title,
+          description: route.description,
+          isPartOf: {
+            '@id': `${ENTITY_CONFIG.domain}/#website`,
+          },
+          about: {
+            '@id': `${ENTITY_CONFIG.domain}/#organization`,
+          },
+          breadcrumb: {
+            '@id': `${route.canonical}#breadcrumb`,
+          },
+          datePublished: route.datePublished || '2026-11-28',
+          dateModified: route.dateModified || '2026-11-28',
+          inLanguage: 'pt-BR',
+        };
 
-  if (!isHome && route.solutionName) {
+  const entities: Record<string, unknown>[] = [
+    organizationEntity,
+    webSiteEntity,
+    breadcrumbsEntity,
+    webPageEntity,
+  ];
+
+  if (!isHome && route.kind === 'solution' && route.solutionName) {
+    const solutionDescription = route.answerFirst || route.description;
     if (route.schemaType === 'SoftwareApplication') {
       entities.push({
         '@type': 'SoftwareApplication',
@@ -104,7 +149,7 @@ export function generateSchemaGraph(route: RouteMeta) {
         provider: {
           '@id': `${ENTITY_CONFIG.domain}/#organization`,
         },
-        description: route.answerFirst,
+        description: solutionDescription,
       });
     } else {
       entities.push({
@@ -119,9 +164,41 @@ export function generateSchemaGraph(route: RouteMeta) {
           '@type': 'Country',
           name: 'Brazil',
         },
-        description: route.answerFirst,
+        description: solutionDescription,
       });
     }
+  }
+
+  if (route.kind === 'blog-post') {
+    const post = options?.blogPost;
+    const authorName = post?.authorName ?? route.authorName ?? 'Equipe de Engenharia METRYS';
+    const keywords = post?.keywords ?? route.keywords ?? [];
+    const articleSection = post?.pillarLabel ?? route.articleSection;
+
+    entities.push({
+      '@type': 'BlogPosting',
+      '@id': `${route.canonical}#blogposting`,
+      headline: post?.title ?? route.h1,
+      description: post?.description ?? route.description,
+      url: route.canonical,
+      mainEntityOfPage: {
+        '@id': `${route.canonical}#webpage`,
+      },
+      datePublished: post?.datePublished ?? route.datePublished ?? '2026-11-28',
+      dateModified: post?.dateModified ?? route.dateModified ?? '2026-11-28',
+      inLanguage: 'pt-BR',
+      author: {
+        '@type': 'Organization',
+        name: authorName,
+        url: `${ENTITY_CONFIG.domain}/sobre`,
+      },
+      publisher: {
+        '@id': `${ENTITY_CONFIG.domain}/#organization`,
+      },
+      image: `${ENTITY_CONFIG.domain}/images/og-metrys-1200x630.jpg`,
+      ...(articleSection ? { articleSection } : {}),
+      ...(keywords.length > 0 ? { keywords } : {}),
+    });
   }
 
   return {

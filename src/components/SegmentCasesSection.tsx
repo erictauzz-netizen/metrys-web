@@ -3,14 +3,15 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 interface SegmentCasesSectionProps {
-  onCtaClick: () => void;
+  onCtaClick?: () => void;
 }
 
-export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }) => {
+export const SegmentCasesSection: FC<SegmentCasesSectionProps> = () => {
   const cases = [
     {
       id: 'construction',
       segment: 'Construção Civil',
+      href: '/casos#construcao-civil',
       image: '/images/case-construction.jpg',
       imageWebp: '/images/case-construction.webp',
       width: 800,
@@ -20,6 +21,7 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
     {
       id: 'health',
       segment: 'Saúde',
+      href: '/casos#saude',
       image: '/images/case-health.jpg',
       imageWebp: '/images/case-health.webp',
       width: 800,
@@ -29,6 +31,7 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
     {
       id: 'commerce',
       segment: 'Comércio',
+      href: '/casos#comercio',
       image: '/images/case-commerce.jpg',
       imageWebp: '/images/case-commerce.webp',
       width: 800,
@@ -56,35 +59,35 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
             </p>
 
             <div className="pt-2">
-              <button
-                onClick={onCtaClick}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E2E4A] hover:text-[#0A1128] group transition-colors"
+              <a
+                href="/casos"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E2E4A] hover:text-[#0A1128] group transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128] rounded"
               >
                 <span>Explorar aplicações</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
             </div>
           </div>
 
           {/* Right Column: 3 Photographic Cards (8 cols) */}
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {cases.map((item, idx) => (
-              <motion.div
+              <motion.a
                 key={item.id}
+                href={item.href}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
                 whileHover={{ y: -4 }}
-                onClick={onCtaClick}
-                className="group relative h-72 sm:h-80 lg:h-88 rounded-2xl overflow-hidden border border-[#CBD5E1] shadow-card hover:shadow-card-hover cursor-pointer flex flex-col justify-between p-6 text-left"
+                className="group relative h-72 sm:h-80 lg:h-88 rounded-2xl overflow-hidden border border-[#CBD5E1] shadow-card hover:shadow-card-hover cursor-pointer flex flex-col justify-between p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128]"
               >
                 {/* Background Image */}
                 <picture>
                   <source srcSet={item.imageWebp} type="image/webp" />
                   <img
                     src={item.image}
-                    alt={item.segment}
+                    alt={`${item.segment}: ${item.headline} com a METRYS`}
                     width={item.width}
                     height={item.height}
                     loading="lazy"
@@ -110,11 +113,11 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
                   </h3>
 
                   <div className="inline-flex items-center gap-1 text-xs font-bold text-[#CBD7E5] group-hover:text-white transition-colors">
-                    <span>Solicitar demonstração</span>
+                    <span>Ver arquitetura do setor</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-              </motion.div>
+              </motion.a>
             ))}
           </div>
 

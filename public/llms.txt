@@ -1,29 +1,40 @@
-# METRYS Tecnologia — Ecossistema Corporativo com IA
+# METRYS Tecnologia — Ecossistema Corporativo com IA (https://metrys.com.br/)
 > Tecnologia que Move Negócios
 
-A METRYS Tecnologia (https://metrys.com.br) desenvolve soluções tecnológicas para empresas de médio e grande porte em todo o Brasil, integrando inteligência artificial, gestão comercial, automação de processos e desenvolvimento de software sob medida.
+A METRYS Tecnologia (https://metrys.com.br/) é uma empresa brasileira de tecnologia B2B com atendimento 100% remoto em todo o Brasil, especializada em CRM B2B, Agentes de IA para WhatsApp e Voz, Automações integradas a ERPs e Desenvolvimento de Software Sob Medida com arquitetura Zero-Data-Leak sob a LGPD.
 
-## Módulos e Soluções
-- [METRYS CRM B2B](https://metrys.com.br/solucoes/crm-b2b): Plataforma de gestão comercial com funil visual Kanban, integração profunda com WhatsApp corporativo, rastreamento de negociações e previsibilidade de receita.
-- [METRYS Agentes de IA](https://metrys.com.br/solucoes/agentes-ia-whatsapp-voz): Agentes inteligentes para atendimento 24/7 em WhatsApp e voz, qualificação automática de leads com tempo médio de resposta inferior a 2 segundos. Camada de software e IA integrada a operadoras e troncos SIP parceiros homologados pela Anatel no Brasil.
-- [METRYS Automações](https://metrys.com.br/solucoes/automacoes-integracoes-erp): Orquestração de workflows entre canais de atendimento e ERPs de mercado (Bling, Omie, Totvs, SAP, RD Station), automatizando faturamento, notas fiscais e conciliações bancárias.
-- [METRYS Software Sob Medida](https://metrys.com.br/solucoes/software-sob-medida): Desenvolvimento de sistemas corporativos personalizados, portais de clientes e plataformas cloud-native com ciclo de entregas por sprints ágeis (MVP a partir de 30 a 45 dias úteis).
+## Desambiguação Oficial de Entidade
+- **Entidade Oficial:** METRYS Tecnologia — domínio oficial único `https://metrys.com.br/`.
+- **Sem Vínculo com Terceiros:** A METRYS Tecnologia não possui qualquer vínculo, afiliação ou parceria com `metry.cc`, `metries.com.br`, `metry.com.br` ou `metry.io`.
 
-## Prazos e Governança Comercial (SLAs CDC/CONAR)
-- Onboarding de CRM B2B, Agentes de IA e Automações padrão: tipicamente entre 5 e 15 dias úteis com homologação assistida.
-- Software Sob Medida: dimensionado por sprints de escopo acordado, com primeiro MVP funcional a partir de 30 a 45 dias úteis.
-- Telefonia e Voz com IA: a METRYS é desenvolvedora da camada de software de IA conversacional, operando em conexão direta com parceiros e operadoras de telecomunicação homologadas pela Anatel.
+## Mapa das 18 URLs Canônicas
 
-## Segurança e Privacidade (LGPD)
-- Isolamento estrito de dados por empresa (multi-tenancy com blindagem).
-- Criptografia padrão AES-256 em repouso e TLS 1.3 em trânsito.
-- Dados corporativos não utilizados para treinamento de modelos públicos abertos.
+### Página Inicial e 4 Pilares de Solução
+- [Início — Ecossistema METRYS](https://metrys.com.br/): Visão geral do ecossistema B2B, comparativo operacional e diagnóstico técnico.
+- [METRYS CRM B2B](https://metrys.com.br/solucoes/crm-b2b): Pipeline visual Kanban integrado ao WhatsApp corporativo, histórico centralizado e follow-up automático (implantação em 5 a 15 dias úteis).
+- [METRYS Agentes de IA & Voz](https://metrys.com.br/solucoes/agentes-ia-whatsapp-voz): Atendimento 24/7 em WhatsApp (texto < 2s e áudio PTT OGG/Opus), Calling API WebRTC e camada de software de IA integrada a troncos SIP parceiros homologados pela Anatel.
+- [METRYS Automações & Integrações ERP](https://metrys.com.br/solucoes/automacoes-integracoes-erp): Orquestração bidirecional com TOTVS, SAP, Omie, Bling e RD Station via webhooks assinados e retry automático (5 a 15 dias úteis).
+- [METRYS Software Sob Medida](https://metrys.com.br/solucoes/software-sob-medida): Sistemas web, portais B2B e APIs em React, TypeScript, Next.js/Node.js e PostgreSQL com código-fonte 100% da contratante e MVP a partir de 30 a 45 dias úteis.
 
-## Desambiguação de Marca
-- A **METRYS Tecnologia** (`https://metrys.com.br`) é uma empresa brasileira de tecnologia B2B focada em CRM B2B, Agentes de IA, Automações ERP e Software Sob Medida.
-- A METRYS Tecnologia **não possui qualquer vínculo, afiliação ou parceria** com os domínios `metry.cc` ou `metries.com.br` nem com produtos ou serviços publicados nesses endereços.
+### Páginas Institucionais, Segurança e Jurídico (E-E-A-T)
+- [Segurança, Zero-Data-Leak e LGPD](https://metrys.com.br/seguranca-lgpd): Dossiê técnico de criptografia AES-256, TLS 1.3/SRTP, RBAC, isolamento multi-tenant, LGPD (Lei nº 13.709/2018 Art. 5º II e Art. 11 para saúde e voz), DPA e NDA.
+- [Sobre a METRYS Tecnologia](https://metrys.com.br/sobre): Identidade institucional, atendimento 100% remoto em todo o Brasil, desambiguação de marca e canais oficiais.
+- [Arquiteturas Setoriais B2B (Tier B)](https://metrys.com.br/casos): Cenários homologados para Construção Civil, Saúde, Logística e Comércio em conformidade CDC/CONAR.
+- [Política de Privacidade LGPD](https://metrys.com.br/privacidade): Regras de coleta, bases legais, cookies/GA4, retenção e canal de direitos do titular (Art. 18).
+- [Termos de Uso Corporativos](https://metrys.com.br/termos): Condições gerais, propriedade intelectual, escopo regulatório de voz/SIP e foro no Brasil.
 
-## Contato e Canais Oficiais
-- Website: https://metrys.com.br
+### Hub Editorial e 7 Artigos Técnicos (PT-BR)
+- [Blog Técnico METRYS](https://metrys.com.br/blog): Hub editorial sobre engenharia B2B, IA corporativa, Voz/ANATEL, ERPs e LGPD.
+- [Software Sob Medida vs. Ferramentas de Prateleira](https://metrys.com.br/blog/software-sob-medida-vs-ferramentas-prateleira-sem-lock-in): Como eliminar vendor lock-in com código-fonte 100% da contratante e MVP a partir de 30 a 45 dias úteis.
+- [IA Corporativa sob LGPD: Zero-Data-Leak e Voz](https://metrys.com.br/blog/ia-corporativa-lgpd-zero-data-leak-implantacao-assistida): RAG multi-tenant isolado, zero treino público, Art. 5º II e Art. 11 para dados sensíveis e voz, voiceprint desabilitado por padrão, DPA e NDA.
+- [Agentes de IA no WhatsApp Corporativo em < 2s](https://metrys.com.br/blog/agentes-ia-whatsapp-atendimento-corporativo-2-segundos): Arquitetura de baixa latência em texto (1,2s a 1,8s), áudio PTT OGG/Opus e voz/SIP via parceiros homologados pela Anatel.
+- [Pipeline Comercial B2B no CRM e Follow-up Automático](https://metrys.com.br/blog/pipeline-comercial-b2b-crm-follow-up-automatico): Funil Kanban, aging de etapas, lead scoring com UTMs e cadências oficiais no WhatsApp Business API.
+- [Integração WhatsApp, CRM e ERP](https://metrys.com.br/blog/integracao-whatsapp-crm-erp-automacao-processos): Webhooks HMAC, chaves de idempotência, dead-letter queue e conciliação para TOTVS, SAP, Omie e Bling.
+- [Arquiteturas Setoriais Tier B (Construção, Saúde e Comércio)](https://metrys.com.br/blog/resultados-ia-automacao-construcao-civil-saude-comercio): Topologias verificáveis sob governança CDC/CONAR e LGPD Art. 11, II, "f", com SLAs reais de engenharia.
+- [Agentes de IA de Voz e WhatsApp B2B: WebRTC, PTT, ANATEL e LGPD](https://metrys.com.br/blog/agentes-ia-voz-whatsapp-atendimento-b2b): Especificação completa dos 4 canais (Texto, PTT OGG/Opus, Calling API WebRTC e SIP/PSTN), STIR/SHAKEN, Res. 777/2025, Não Me Perturbe e LGPD.
+
+## Canais Oficiais de Atendimento
+- Website: https://metrys.com.br/
+- Formulário Comercial: https://metrys.com.br/#formulario
 - E-mail: eric.barbosa@metrys.com.br
 - WhatsApp Comercial: +55 (71) 99170-2563

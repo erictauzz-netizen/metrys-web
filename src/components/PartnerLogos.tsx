@@ -6,9 +6,6 @@ const partners = [
   'n8n', 'HubSpot', 'Bling', 'Omie', 'SAP',
 ];
 
-// Duplicate list for seamless infinite loop
-const ticker = [...partners, ...partners];
-
 export const PartnerLogos: FC = () => {
   return (
     <section className="py-7 bg-white border-b border-[#E2E8F0] overflow-hidden">
@@ -25,17 +22,32 @@ export const PartnerLogos: FC = () => {
         <div className="absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-white to-transparent pointer-events-none" />
 
         <div
-          className="flex gap-10 items-center animate-marquee whitespace-nowrap"
+          className="flex items-center w-max animate-marquee whitespace-nowrap"
           style={{ animation: 'marquee 28s linear infinite' }}
         >
-          {ticker.map((name, i) => (
-            <span
-              key={`${name}-${i}`}
-              className="text-xs sm:text-sm font-bold text-[#1E2E4A] tracking-tight opacity-80 hover:opacity-100 transition-opacity flex-shrink-0 px-2"
-            >
-              {name}
-            </span>
-          ))}
+          {/* Primary accessible list */}
+          <div className="flex gap-10 items-center flex-shrink-0 pr-10">
+            {partners.map((name) => (
+              <span
+                key={name}
+                className="text-xs sm:text-sm font-bold text-[#1E2E4A] tracking-tight opacity-80 hover:opacity-100 transition-opacity flex-shrink-0 px-2"
+              >
+                {name}
+              </span>
+            ))}
+          </div>
+
+          {/* Duplicate decorative list hidden from screen readers and crawlers */}
+          <div aria-hidden="true" className="flex gap-10 items-center flex-shrink-0 pr-10">
+            {partners.map((name) => (
+              <span
+                key={`dup-${name}`}
+                className="text-xs sm:text-sm font-bold text-[#1E2E4A] tracking-tight opacity-80 hover:opacity-100 transition-opacity flex-shrink-0 px-2"
+              >
+                {name}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 

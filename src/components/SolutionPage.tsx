@@ -79,7 +79,9 @@ export const SolutionPage: FC<SolutionPageProps> = ({ meta }) => {
             <CalendarDays className="w-3.5 h-3.5 text-[#1E2E4A]" aria-hidden="true" />
             <span>
               Atualizado em{' '}
-              <time dateTime={meta.dateModified}>{formatDateBr(meta.dateModified)}</time>
+              <time dateTime={meta.dateModified ?? '2026-11-28'}>
+                {formatDateBr(meta.dateModified ?? '2026-11-28')}
+              </time>
             </span>
           </div>
         </div>
@@ -145,7 +147,7 @@ export const SolutionPage: FC<SolutionPageProps> = ({ meta }) => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {meta.features.map((feat, idx) => (
+              {(meta.features ?? []).map((feat, idx) => (
                 <div
                   key={idx}
                   className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3 flex flex-col justify-between"

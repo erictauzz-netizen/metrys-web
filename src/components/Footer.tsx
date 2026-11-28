@@ -2,7 +2,16 @@ import type { FC } from 'react';
 import { MetrysLogo } from './MetrysLogo';
 import { ArrowUp, ShieldCheck } from 'lucide-react';
 
-export const Footer: FC = () => {
+const CURRENT_YEAR = new Date().getFullYear();
+
+interface FooterProps {
+  currentPath?: string;
+}
+
+export const Footer: FC<FooterProps> = ({ currentPath }) => {
+  const normalizedPath = currentPath ? (currentPath.replace(/\/+$/, '') || '/') : '';
+  const isHome = normalizedPath === '/';
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -14,8 +23,8 @@ export const Footer: FC = () => {
         {/* Main Grid: Compact, proportional layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-[#1E2E4A]/80 items-start">
           
-          {/* Brand Info (5 cols) */}
-          <div className="lg:col-span-5 space-y-3">
+          {/* Brand Info (4 cols) */}
+          <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center gap-3">
               <div className="p-1.5 bg-white rounded-lg inline-block">
                 <MetrysLogo size="sm" />
@@ -66,42 +75,47 @@ export const Footer: FC = () => {
             </p>
             <ul className="space-y-1.5 text-xs text-[#CBD7E5]">
               <li>
-                <a href="/#solucoes" className="hover:text-white transition-colors">
+                <a href={isHome ? '#solucoes' : '/#solucoes'} className="hover:text-white transition-colors">
                   Soluções
                 </a>
               </li>
               <li>
-                <a href="/#metodologia" className="hover:text-white transition-colors">
+                <a href={isHome ? '#metodologia' : '/#metodologia'} className="hover:text-white transition-colors">
                   Metodologia
                 </a>
               </li>
               <li>
-                <a href="/#historias" className="hover:text-white transition-colors">
-                  Cenários
+                <a href="/casos" className="hover:text-white transition-colors">
+                  Arquiteturas & Casos
                 </a>
               </li>
               <li>
-                <a href="/#seguranca" className="hover:text-white transition-colors">
+                <a href="/seguranca-lgpd" className="hover:text-white transition-colors">
                   Segurança & LGPD
                 </a>
               </li>
               <li>
-                <a href="/#faq" className="hover:text-white transition-colors">
-                  Dúvidas Frequentes
+                <a href="/blog" className="hover:text-white transition-colors">
+                  Blog Técnico
+                </a>
+              </li>
+              <li>
+                <a href="/sobre" className="hover:text-white transition-colors">
+                  Sobre a METRYS
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Contact (2 cols) */}
-          <div className="lg:col-span-2 space-y-2.5">
+          {/* Contact & Legal (3 cols) */}
+          <div className="lg:col-span-3 space-y-2.5">
             <p className="text-[11px] font-display font-bold text-white uppercase tracking-wider">
-              Atendimento
+              Atendimento & Jurídico
             </p>
-            <ul className="space-y-2 text-xs text-[#CBD7E5]">
+            <ul className="space-y-1.5 text-xs text-[#CBD7E5]">
               <li>
                 <a
-                  href="#formulario"
+                  href={isHome ? '#formulario' : '/#formulario'}
                   className="inline-flex items-center gap-1.5 text-white font-semibold hover:text-[#CBD7E5] transition-colors"
                 >
                   <span>Formulário Comercial</span>
@@ -109,6 +123,31 @@ export const Footer: FC = () => {
                 </a>
               </li>
               <li>
+                <a href="mailto:eric.barbosa@metrys.com.br" className="hover:text-white transition-colors">
+                  eric.barbosa@metrys.com.br
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/5571991702563"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  +55 (71) 99170-2563
+                </a>
+              </li>
+              <li>
+                <a href="/privacidade" className="hover:text-white transition-colors">
+                  Política de Privacidade
+                </a>
+              </li>
+              <li>
+                <a href="/termos" className="hover:text-white transition-colors">
+                  Termos de Uso
+                </a>
+              </li>
+              <li className="pt-1">
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#1E2E4A] text-emerald-400 border border-emerald-500/30 text-[10px] font-display font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Sistemas Operacionais
@@ -122,7 +161,7 @@ export const Footer: FC = () => {
         {/* Bottom Bar: Compact */}
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#9FB2C8]">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <span>© {new Date().getFullYear()} METRYS TECNOLOGIA. Todos os direitos reservados.</span>
+            <span>© {CURRENT_YEAR} METRYS TECNOLOGIA. Todos os direitos reservados.</span>
             <span className="hidden sm:inline text-[#1E2E4A]">•</span>
             <span className="font-semibold text-white tracking-wider">TECNOLOGIA QUE MOVE NEGÓCIOS</span>
           </div>
