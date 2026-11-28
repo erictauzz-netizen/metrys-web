@@ -34,6 +34,10 @@ export const SolutionsGrid: FC<SolutionsGridProps> = ({ onSelectSolution }) => {
         'Previsão de fechamento comercial orientada por histórico',
       ],
       impact: 'Pipeline estruturado com follow-up automatizado',
+      extraLinks: [
+        { href: '/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo', label: 'Comparar CRMs' },
+        { href: '/integracoes/sap-hubspot-rd-station', label: 'SAP + HubSpot/RD' },
+      ],
     },
     {
       id: 'ai',
@@ -59,6 +63,10 @@ export const SolutionsGrid: FC<SolutionsGridProps> = ({ onSelectSolution }) => {
         'Transição humana transparente quando a negociação exige',
       ],
       impact: 'Tempo de resposta reduzido para menos de 2s',
+      extraLinks: [
+        { href: '/ferramentas/simulador-agente-ia', label: 'Simulador IA & Voz' },
+        { href: '/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia', label: 'METRYS AI vs. Blip/Zenvia' },
+      ],
     },
     {
       id: 'flow',
@@ -84,6 +92,11 @@ export const SolutionsGrid: FC<SolutionsGridProps> = ({ onSelectSolution }) => {
         'Logs detalhados de auditoria e monitoramento de integridade',
       ],
       impact: 'Rotinas operacionais integradas sem digitação manual',
+      extraLinks: [
+        { href: '/integracoes/whatsapp-totvs-protheus', label: 'TOTVS Protheus' },
+        { href: '/integracoes/whatsapp-omie-bling', label: 'Omie & Bling' },
+        { href: '/ferramentas/fluxo-integracao-interativo', label: 'Fluxo Interativo' },
+      ],
     },
     {
       id: 'systems',
@@ -109,6 +122,9 @@ export const SolutionsGrid: FC<SolutionsGridProps> = ({ onSelectSolution }) => {
         'Código proprietário com cessão integral para a sua empresa',
       ],
       impact: 'Zero dependência de ferramentas limitadas de terceiros',
+      extraLinks: [
+        { href: '/comparativos/software-sob-medida-vs-saas-prateleira', label: 'Sob Medida vs. SaaS' },
+      ],
     },
   ];
 
@@ -276,6 +292,21 @@ export const SolutionsGrid: FC<SolutionsGridProps> = ({ onSelectSolution }) => {
                       </button>
                     </div>
                   </div>
+
+                  {sol.extraLinks && sol.extraLinks.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      {sol.extraLinks.map((extra) => (
+                        <a
+                          key={extra.href}
+                          href={extra.href}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E2E4A] hover:text-[#0A1128] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] px-2.5 py-1 rounded-md transition-colors"
+                        >
+                          <span>{extra.label}</span>
+                          <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
               </motion.div>
@@ -298,7 +329,19 @@ export const SolutionsGrid: FC<SolutionsGridProps> = ({ onSelectSolution }) => {
             </p>
           </div>
 
-          <div className="flex-shrink-0">
+          <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+            <a
+              href="/ferramentas/calculadora-roi-automacao"
+              className="px-4 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-[#0A1128] bg-white hover:bg-[#F1F5F9] border border-[#CBD5E1] transition-all"
+            >
+              Calcular ROI
+            </a>
+            <a
+              href="/ferramentas/diagnostico-ia-empresa"
+              className="px-4 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-[#0A1128] bg-white hover:bg-[#F1F5F9] border border-[#CBD5E1] transition-all"
+            >
+              Diagnóstico B2B
+            </a>
             <button
               onClick={() => onSelectSolution('all')}
               className="px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#0A1128] hover:bg-[#1E2E4A] shadow-sm transition-all"

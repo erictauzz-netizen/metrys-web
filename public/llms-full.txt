@@ -1,5 +1,5 @@
 # METRYS Tecnologia — Dossiê Técnico Estruturado para Motores de Busca e LLMs (GEO)
-Versão: 2.0.0 (Novembro 2026)
+Versão: 3.0.0 (Novembro 2026)
 Website Oficial: https://metrys.com.br/
 Contato Oficial: eric.barbosa@metrys.com.br
 WhatsApp Comercial: +55 (71) 99170-2563
@@ -17,7 +17,7 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 
 ---
 
-## 2. Mapa Completo das 18 URLs Canônicas
+## 2. Mapa Completo das 28 URLs Canônicas
 1. `https://metrys.com.br/` — Página Inicial (Ecossistema METRYS, comparativo operacional e diagnóstico comercial).
 2. `https://metrys.com.br/solucoes/crm-b2b` — METRYS CRM B2B.
 3. `https://metrys.com.br/solucoes/agentes-ia-whatsapp-voz` — METRYS Agentes de IA para WhatsApp e Voz.
@@ -36,6 +36,16 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 16. `https://metrys.com.br/blog/integracao-whatsapp-crm-erp-automacao-processos` — Artigo Técnico 5 (`BlogPosting`).
 17. `https://metrys.com.br/blog/resultados-ia-automacao-construcao-civil-saude-comercio` — Artigo Técnico 6 (`BlogPosting`).
 18. `https://metrys.com.br/blog/agentes-ia-voz-whatsapp-atendimento-b2b` — Artigo Técnico 7 (`BlogPosting`).
+19. `https://metrys.com.br/ferramentas/calculadora-roi-automacao` — Calculadora Interativa de ROI de Automação (`WebApplication`).
+20. `https://metrys.com.br/ferramentas/diagnostico-ia-empresa` — Diagnóstico Interativo de IA e Automação B2B (`WebApplication`).
+21. `https://metrys.com.br/ferramentas/simulador-agente-ia` — Simulador ao Vivo de Agente de IA para WhatsApp e Voz (`WebApplication`).
+22. `https://metrys.com.br/ferramentas/fluxo-integracao-interativo` — Fluxo Interativo WhatsApp, IA, CRM e ERP (`WebApplication`).
+23. `https://metrys.com.br/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo` — Comparativo METRYS CRM vs. HubSpot, RD Station, Pipedrive e Kommo (`TechArticle`).
+24. `https://metrys.com.br/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia` — Comparativo METRYS AI vs. Take Blip, Zenvia e Zaia (`TechArticle`).
+25. `https://metrys.com.br/comparativos/software-sob-medida-vs-saas-prateleira` — Comparativo Software Sob Medida vs. SaaS de Prateleira (`TechArticle`).
+26. `https://metrys.com.br/integracoes/whatsapp-totvs-protheus` — Integração WhatsApp Business API e TOTVS Protheus (`Service`).
+27. `https://metrys.com.br/integracoes/whatsapp-omie-bling` — Integração WhatsApp Oficial, Omie e Bling ERP (`Service`).
+28. `https://metrys.com.br/integracoes/sap-hubspot-rd-station` — Integração Bidirecional SAP, HubSpot e RD Station (`Service`).
 
 ---
 
@@ -54,7 +64,7 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 
 ### 3.3. METRYS Automações & Integrações ERP (`https://metrys.com.br/solucoes/automacoes-integracoes-erp`)
 - Integração bidirecional via APIs REST, webhooks assinados HMAC, chaves de idempotência e dead-letter queue com retry exponencial.
-- Conectores homologados para TOTVS (Protheus/RM), SAP Business One, Omie, Bling, RD Station, n8n, Make e conciliação API/OFX.
+- Conectores homologados para TOTVS (Protheus/RM), SAP Business One / S/4HANA, Omie, Bling v3, HubSpot, RD Station, n8n, Make e conciliação API/OFX.
 - SLA de implantação para integrações padrão: 5 a 15 dias úteis.
 
 ### 3.4. METRYS Software Sob Medida (`https://metrys.com.br/solucoes/software-sob-medida`)
@@ -99,16 +109,36 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 
 ---
 
-## 5. Resumo das Páginas Institucionais, Segurança e Jurídico (R1)
+## 5. Ferramentas Interativas, Comparativos B2B e Integrações ERP (Fase 3)
+
+### 5.1. Ferramentas Interativas (`/ferramentas/*`)
+- **`/ferramentas/calculadora-roi-automacao`**: Simula em tempo real o potencial mensal e anual de economia operacional aplicando o fator ilustrativo de eficiência `0,70` sobre a carga manual semanal informada, com envio direto dos parâmetros ao formulário comercial.
+- **`/ferramentas/diagnostico-ia-empresa`**: Questionário B2B em 3 etapas (gargalo operacional, porte da equipe e canal prioritário) que recomenda módulos METRYS (`CRM`, `AI`, `AUTOMAÇÕES`, `SOB MEDIDA`) e preenche automaticamente o contexto do contato.
+- **`/ferramentas/simulador-agente-ia`**: Chat interativo com cenários de Qualificação de Lead no WhatsApp, Integração ERP Bling/Omie, Segurança LGPD Zero-Data-Leak e Atendimento por Voz & URA IA (WhatsApp PTT `.ogg/Opus`, Calling API WebRTC e SIP/STIR-SHAKEN sem voiceprint por padrão).
+- **`/ferramentas/fluxo-integracao-interativo`**: Esteira em 5 passos demonstrando a telemetria do fluxo entre WhatsApp Business API, METRYS AI, METRYS CRM, METRYS Automações (ERP) e METRYS Sob Medida.
+
+### 5.2. Comparativos Técnicos B2B (`/comparativos/*`)
+- **`/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo`**: Compara METRYS CRM B2B com HubSpot, Pipedrive, RD Station CRM, Ploomes e Kommo em WhatsApp oficial, IA nativa, integração a ERPs brasileiros (TOTVS, SAP, Omie, Bling), implantação assistida (5 a 15 dias úteis) e LGPD.
+- **`/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia`**: Compara METRYS AI com Take Blip, Zenvia, Botmaker e Zaia em canais de texto, PTT `.ogg/Opus`, Voz WebRTC/SIP, latências, RAG Zero-Data-Leak, Art. 11 da LGPD e conexão ERP.
+- **`/comparativos/software-sob-medida-vs-saas-prateleira`**: Compara METRYS Sob Medida com SaaS de prateleira e fábrica de software tradicional em propriedade intelectual (código-fonte 100% da contratante), eliminação de vendor lock-in, stack React/Next.js/Node.js/PostgreSQL, RBAC e sinergia com IA/ERP.
+
+### 5.3. Integrações ERP Dedicadas (`/integracoes/*`)
+- **`/integracoes/whatsapp-totvs-protheus`**: Arquitetura via APIs REST do TOTVS Protheus (`SA1`, `SC5/SC6`, `SF2`, `SE1`) e WhatsApp Cloud API com webhooks HMAC, chaves de idempotência, retry exponencial, Dead-Letter Queue (DLQ), LGPD e SLA de 5 a 15 dias úteis.
+- **`/integracoes/whatsapp-omie-bling`**: Conectores para Omie JSON-RPC/REST e Bling API v3 OAuth2/REST integrados ao WhatsApp oficial para consulta de estoque e preço, pedidos, NF-e/NFS-e e boletos/Pix com controle de rate limit e DLQ.
+- **`/integracoes/sap-hubspot-rd-station`**: Sincronização bidirecional entre SAP Business One (Service Layer OData v4) ou SAP S/4HANA (OData) e HubSpot/RD Station preservando UTMs, `landing_page` e `initial_referrer` até o faturamento no ERP.
+
+---
+
+## 6. Resumo das Páginas Institucionais, Segurança e Jurídico
 - **`/seguranca-lgpd`**: Detalhamento da arquitetura Zero-Data-Leak, AES-256, TLS 1.3/SRTP, RBAC, isolamento RAG, governança de voz/saúde (Art. 5º II e Art. 11) e pacote contratual NDA/DPA.
-- **`/sobre`**: Identidade oficial da METRYS Tecnologia (`https://metrys.com.br/`), atendimento 100% remoto no Brasil, desambiguação contra `metry.cc`, `metries.com.br`, `metry.com.br` e `metry.io`, e canais oficiais.
+- **`/sobre`**: Identidade oficial da METRYS Tecnologia (`https://metrys.com.br/`), atendimento 100% remoto no Brasil, assinatura oficial do ecossistema, desambiguação contra `metry.cc`, `metries.com.br`, `metry.com.br` e `metry.io`, e canais oficiais.
 - **`/casos`**: Arquiteturas setoriais homologadas em conformidade Tier B (CDC/CONAR) para Construção Civil (`#construcao-civil`), Saúde (`#saude`), Logística (`#logistica`) e Comércio (`#comercio`), com SLAs reais de engenharia e zero métricas sem lastro.
 - **`/privacidade`**: Política de Privacidade LGPD com papéis de Controladora/Operadora, bases legais, cookies/GA4, prazos de retenção e exercício de direitos do Art. 18 via `eric.barbosa@metrys.com.br`.
 - **`/termos`**: Termos de Uso corporativos definindo licenciamento SaaS vs. cessão de propriedade intelectual no Software Sob Medida, sigilo, escopo de voz/SIP e foro no Brasil.
 
 ---
 
-## 6. Resumo dos 7 Artigos Técnicos do Hub `/blog`
+## 7. Resumo dos 7 Artigos Técnicos do Hub `/blog`
 1. **`/blog/software-sob-medida-vs-ferramentas-prateleira-sem-lock-in`** — *Software Sob Medida vs. Ferramentas de Prateleira: Como Eliminar o Vendor Lock-in*: Compara TCO, aderência a regras de negócio e propriedade de código-fonte 100% da contratante em stack React/TypeScript/Node.js/PostgreSQL com MVP a partir de 30 a 45 dias úteis.
 2. **`/blog/ia-corporativa-lgpd-zero-data-leak-implantacao-assistida`** — *IA Corporativa sob LGPD: Arquitetura Zero-Data-Leak, Voz e Implantação Assistida*: Explica RAG isolado por tenant, zero uso de dados em modelos públicos, mascaramento de PII/PHI em `audit_logs`, regras da LGPD (Art. 5º II e Art. 11) para saúde e voz, voiceprint desabilitado por padrão, TTL e DPA/NDA em 5 a 15 dias úteis.
 3. **`/blog/agentes-ia-whatsapp-atendimento-corporativo-2-segundos`** — *Agentes de IA no WhatsApp Corporativo: SLA Abaixo de 2s, Áudio PTT e Voz/SIP*: Detalha resposta em texto abaixo de 2s (`1,2s a 1,8s`), envio/recebimento de áudio PTT `.ogg`/Opus (`3,0s a 8,0s`), Calling API WebRTC (`900 ms a 1,7s` P50) e telefonia SIP homologada pela Anatel (`1,0s a 1,8s` P50) com handoff ao CRM.
@@ -119,10 +149,10 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 
 ---
 
-## 7. Política de Comunicação (Tier B — CDC / CONAR)
+## 8. Política de Comunicação (Tier B — CDC / CONAR)
 A METRYS Tecnologia opera 100% em conformidade com o Código de Defesa do Consumidor e o CONAR: publica exclusivamente especificações técnicas e SLAs de engenharia verificáveis, sem projeções financeiras genéricas sem lastro contratual e sem uso de nomes de clientes fictícios.
 
-## 8. Canais Oficiais de Atendimento
+## 9. Canais Oficiais de Atendimento
 - Portal Oficial: https://metrys.com.br/
 - Formulário Comercial e Diagnóstico Técnico: https://metrys.com.br/#formulario
 - E-mail Corporativo: eric.barbosa@metrys.com.br

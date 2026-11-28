@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { InstitutionalLayout } from './InstitutionalLayout';
+import { BrandSignatureBanner } from '../../components/BrandSignatureBanner';
 import { INSTITUTIONAL_ROUTES } from '../../config/institutionalRoutes';
 import { ENTITY_CONFIG } from '../../config/entity';
 import { trackWhatsAppClick } from '../../lib/attribution';
@@ -224,6 +225,21 @@ export const SobrePage: FC<SobrePageProps> = ({
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Official Brand Signature Banner */}
+      <section className="py-12 bg-white border-b border-[#E2E8F0]">
+        <div className="max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0A1128] tracking-tight">
+              Assinatura Oficial do Ecossistema METRYS
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569]">
+              Acesse diretamente qualquer um dos quatro pilares da plataforma corporativa ou conecte seus ERPs existentes.
+            </p>
+          </div>
+          <BrandSignatureBanner />
         </div>
       </section>
 

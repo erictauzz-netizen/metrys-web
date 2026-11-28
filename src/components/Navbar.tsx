@@ -15,12 +15,42 @@ const SOLUTION_LINKS = [
   { name: 'Software Sob Medida', desc: 'Sistemas Web & Portais', href: '/solucoes/software-sob-medida' },
 ];
 
+const RESOURCE_GROUPS = [
+  {
+    title: 'Ferramentas Interativas',
+    items: [
+      { name: 'Calculadora de ROI', href: '/ferramentas/calculadora-roi-automacao' },
+      { name: 'Diagnóstico de IA B2B', href: '/ferramentas/diagnostico-ia-empresa' },
+      { name: 'Simulador Agente IA & Voz', href: '/ferramentas/simulador-agente-ia' },
+      { name: 'Fluxo Interativo ERP', href: '/ferramentas/fluxo-integracao-interativo' },
+    ],
+  },
+  {
+    title: 'Comparativos B2B',
+    items: [
+      { name: 'METRYS CRM vs. Concorrentes', href: '/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo' },
+      { name: 'METRYS AI vs. Blip, Zenvia e Zaia', href: '/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia' },
+      { name: 'Software Sob Medida vs. SaaS', href: '/comparativos/software-sob-medida-vs-saas-prateleira' },
+    ],
+  },
+  {
+    title: 'Integrações ERP',
+    items: [
+      { name: 'WhatsApp + TOTVS Protheus', href: '/integracoes/whatsapp-totvs-protheus' },
+      { name: 'WhatsApp + Omie e Bling', href: '/integracoes/whatsapp-omie-bling' },
+      { name: 'SAP + HubSpot e RD Station', href: '/integracoes/sap-hubspot-rd-station' },
+    ],
+  },
+];
+
 export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const hoverOpenedAtRef = useRef<number>(0);
+  const resourcesHoverOpenedAtRef = useRef<number>(0);
 
   const normalizedPath = currentPath ? (currentPath.replace(/\/+$/, '') || '/') : '';
   const isHome = normalizedPath === '/';
@@ -34,12 +64,13 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
   }, []);
 
   const navLinks = [
-    { name: 'Soluções', href: isHome ? '#solucoes' : '/#solucoes', hash: '#solucoes', hasDropdown: true },
-    { name: 'Metodologia', href: isHome ? '#metodologia' : '/#metodologia', hash: '#metodologia', hasDropdown: false },
-    { name: 'Casos', href: '/casos', hash: '', hasDropdown: false },
-    { name: 'Segurança & LGPD', href: '/seguranca-lgpd', hash: '', hasDropdown: false },
-    { name: 'Blog', href: '/blog', hash: '', hasDropdown: false },
-    { name: 'Sobre', href: '/sobre', hash: '', hasDropdown: false },
+    { name: 'Soluções', href: isHome ? '#solucoes' : '/#solucoes', hash: '#solucoes', dropdown: 'solutions' as const },
+    { name: 'Recursos', href: '/ferramentas/calculadora-roi-automacao', hash: '', dropdown: 'resources' as const },
+    { name: 'Metodologia', href: isHome ? '#metodologia' : '/#metodologia', hash: '#metodologia', dropdown: null },
+    { name: 'Casos', href: '/casos', hash: '', dropdown: null },
+    { name: 'Segurança & LGPD', href: '/seguranca-lgpd', hash: '', dropdown: null },
+    { name: 'Blog', href: '/blog', hash: '', dropdown: null },
+    { name: 'Sobre', href: '/sobre', hash: '', dropdown: null },
   ];
 
   useEffect(() => {
@@ -68,6 +99,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
   const handleHomeSectionClick = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
     setMobileMenuOpen(false);
     setSolutionsOpen(false);
+    setResourcesOpen(false);
     if (hash && isHome && typeof document !== 'undefined') {
       const target = document.querySelector(hash);
       if (target) {
@@ -84,10 +116,17 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
     }
   };
 
-  const isLinkActive = (link: { href: string; hash: string }) =>
-    link.hash
-      ? isHome && activeSection === link.hash
-      : normalizedPath === link.href || (link.href === '/blog' && normalizedPath.startsWith('/blog/'));
+  const isResourcesPath =
+    normalizedPath.startsWith('/ferramentas/') ||
+    normalizedPath.startsWith('/comparativos/') ||
+    normalizedPath.startsWith('/integracoes/');
+
+  const isLinkActive = (link: { href: string; hash: string; dropdown: 'solutions' | 'resources' | null }) =>
+    link.dropdown === 'resources'
+      ? isResourcesPath
+      : link.hash
+        ? isHome && activeSection === link.hash
+        : normalizedPath === link.href || (link.href === '/blog' && normalizedPath.startsWith('/blog/'));
 
   return (
     <header
@@ -110,7 +149,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
           <nav aria-label="Navegação Principal" className="hidden lg:flex items-center gap-3 xl:gap-7">
             {navLinks.map((link) => {
               const isActive = isLinkActive(link);
-              if (link.hasDropdown) {
+              if (link.dropdown === 'solutions') {
                 return (
                   <div
                     key={link.name}
@@ -198,6 +237,102 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
                 );
               }
 
+              if (link.dropdown === 'resources') {
+                return (
+                  <div
+                    key={link.name}
+                    className="relative"
+                    onMouseEnter={() => {
+                      resourcesHoverOpenedAtRef.current = Date.now();
+                      setResourcesOpen(true);
+                    }}
+                    onMouseLeave={() => {
+                      resourcesHoverOpenedAtRef.current = 0;
+                      setResourcesOpen(false);
+                    }}
+                    onBlur={(e: FocusEvent<HTMLDivElement>) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                        resourcesHoverOpenedAtRef.current = 0;
+                        setResourcesOpen(false);
+                      }
+                    }}
+                    onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
+                      if (e.key === 'Escape') {
+                        resourcesHoverOpenedAtRef.current = 0;
+                        setResourcesOpen(false);
+                      }
+                    }}
+                  >
+                    <div className="flex items-center gap-1 py-1 relative">
+                      <a
+                        href={link.href}
+                        onClick={() => setResourcesOpen(false)}
+                        className={`text-[13px] xl:text-sm font-semibold transition-colors whitespace-nowrap ${
+                          isActive ? 'text-[#0A1128]' : 'text-[#475569] hover:text-[#0A1128]'
+                        }`}
+                      >
+                        {link.name}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setResourcesOpen((prev) => {
+                            if (prev && Date.now() - resourcesHoverOpenedAtRef.current < 300) {
+                              resourcesHoverOpenedAtRef.current = 0;
+                              return true;
+                            }
+                            resourcesHoverOpenedAtRef.current = 0;
+                            return !prev;
+                          });
+                        }}
+                        aria-expanded={resourcesOpen}
+                        aria-label="Abrir submenu de ferramentas, comparativos e integrações"
+                        className="p-0.5 text-[#475569] hover:text-[#0A1128] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128]"
+                      >
+                        <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${resourcesOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeNavIndicator"
+                          className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#0A1128] rounded-full"
+                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </div>
+
+                    {/* Crawlable SSR Dropdown for all 10 /ferramentas/*, /comparativos/*, /integracoes/* pages */}
+                    <div
+                      className={`absolute left-0 top-full pt-2 w-[560px] max-w-[90vw] transition-all duration-150 ${
+                        resourcesOpen
+                          ? 'opacity-100 visible translate-y-0'
+                          : 'opacity-0 invisible -translate-y-1 pointer-events-none'
+                      }`}
+                    >
+                      <div className="bg-white rounded-xl border border-[#CBD5E1] shadow-xl p-4 grid grid-cols-3 gap-4">
+                        {RESOURCE_GROUPS.map((group) => (
+                          <div key={group.title} className="space-y-1.5">
+                            <span className="block px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#475569]">
+                              {group.title}
+                            </span>
+                            <div className="space-y-1">
+                              {group.items.map((item) => (
+                                <a
+                                  key={item.href}
+                                  href={item.href}
+                                  className="block px-2 py-1.5 rounded-lg text-xs font-semibold text-[#0A1128] hover:bg-[#F1F5F9] transition-colors"
+                                >
+                                  {item.name}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
                 <a
                   key={link.name}
@@ -271,21 +406,41 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
                 ))}
               </div>
 
-              {navLinks.map((link) => {
-                const isActive = isLinkActive(link);
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => handleHomeSectionClick(e, link.hash)}
-                    className={`block px-3 py-2.5 text-sm font-semibold rounded-lg transition-colors ${
-                      isActive ? 'bg-[#F1F5F9] text-[#0A1128]' : 'text-[#1E2E4A] hover:bg-[#F1F5F9]'
-                    }`}
-                  >
-                    {link.name}
-                  </a>
-                );
-              })}
+              {navLinks
+                .filter((link) => link.dropdown !== 'resources')
+                .map((link) => {
+                  const isActive = isLinkActive(link);
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      onClick={(e) => handleHomeSectionClick(e, link.hash)}
+                      className={`block px-3 py-2.5 text-sm font-semibold rounded-lg transition-colors ${
+                        isActive ? 'bg-[#F1F5F9] text-[#0A1128]' : 'text-[#1E2E4A] hover:bg-[#F1F5F9]'
+                      }`}
+                    >
+                      {link.name}
+                    </a>
+                  );
+                })}
+
+              {RESOURCE_GROUPS.map((group) => (
+                <div key={group.title} className="pt-2 border-t border-[#E2E8F0] space-y-1">
+                  <span className="block px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+                    {group.title}
+                  </span>
+                  {group.items.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block px-3 py-2 text-sm font-semibold text-[#0A1128] hover:bg-[#F1F5F9] rounded-lg transition-colors"
+                    >
+                      {item.name}
+                    </a>
+                  ))}
+                </div>
+              ))}
               <div className="pt-2 border-t border-[#E2E8F0]">
                 <button
                   onClick={() => {

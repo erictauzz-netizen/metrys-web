@@ -65,16 +65,20 @@ async function main() {
   const { complianceArgs, e2eArgs } = parseForwardedArgs(process.argv.slice(2));
   const steps = [
     {
-      label: '1/3 API Lead & Health Unit/Integration Tests',
+      label: '1/4 API Lead & Health Unit/Integration Tests',
       args: ['--test', 'tests/api-lead.test.mjs'],
     },
     {
-      label: '2/3 Tier B Compliance Scan',
+      label: '2/4 Tier B Compliance Scan',
       args: ['tests/compliance-scan.mjs', ...complianceArgs],
     },
     {
-      label: '3/3 Phase 2 E2E Suite',
+      label: '3/4 Phase 2 & 28-URL Crawl E2E Suite',
       args: ['tests/e2e-phase2.mjs', ...e2eArgs],
+    },
+    {
+      label: '4/4 Phase 3 Metadata, Comparisons, Integrations & Interactive Tools E2E Suite',
+      args: ['tests/e2e-phase3.mjs', ...e2eArgs],
     },
   ];
 

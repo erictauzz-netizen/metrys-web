@@ -1,6 +1,9 @@
 import { ENTITY_CONFIG } from './entity';
 import { INSTITUTIONAL_ROUTES } from './institutionalRoutes';
 import { BLOG_ROUTES } from '../content/blog/blogRoutes';
+import { TOOL_ROUTES } from './toolRoutes';
+import { COMPARISON_ROUTES } from './comparisonRoutes';
+import { INTEGRATION_ROUTES } from './integrationRoutes';
 
 export interface RouteSpecification {
   label: string;
@@ -39,6 +42,9 @@ export type PageKind =
   | 'termos'
   | 'blog-index'
   | 'blog-post'
+  | 'tool'
+  | 'comparison'
+  | 'integration'
   | 'not-found';
 
 export type RouteSchemaType =
@@ -47,7 +53,9 @@ export type RouteSchemaType =
   | 'WebPage'
   | 'AboutPage'
   | 'CollectionPage'
-  | 'BlogPosting';
+  | 'BlogPosting'
+  | 'WebApplication'
+  | 'TechArticle';
 
 export interface RouteMeta {
   path: string;
@@ -55,6 +63,7 @@ export interface RouteMeta {
   title: string;
   description: string;
   canonical: string;
+  ogImage?: string;
   h1: string;
   breadcrumbLabel: string;
   ogType?: 'website' | 'article';
@@ -63,6 +72,7 @@ export interface RouteMeta {
   datePublished?: string;
   dateModified?: string;
   pillarKey?: 'crm' | 'ai' | 'flow' | 'systems';
+  toolKey?: 'roi' | 'diagnostic' | 'playground' | 'workflow';
   solutionName?: string;
   solutionCategory?: string;
   blogSlug?: string;
@@ -543,4 +553,7 @@ export const ROUTES: Record<string, RouteMeta> = {
   ...BASE_ROUTES,
   ...INSTITUTIONAL_ROUTES,
   ...BLOG_ROUTES,
+  ...TOOL_ROUTES,
+  ...COMPARISON_ROUTES,
+  ...INTEGRATION_ROUTES,
 };
