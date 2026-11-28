@@ -12,19 +12,28 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
       id: 'construction',
       segment: 'Construção Civil',
       image: '/images/case-construction.jpg',
-      headline: '+45% em vendas com automações e CRM',
+      imageWebp: '/images/case-construction.webp',
+      width: 800,
+      height: 446,
+      headline: 'Funil comercial integrado do lead à proposta',
     },
     {
       id: 'health',
       segment: 'Saúde',
       image: '/images/case-health.jpg',
-      headline: '-60% no tempo de atendimento',
+      imageWebp: '/images/case-health.webp',
+      width: 800,
+      height: 533,
+      headline: 'Triagem e agendamento contínuo 24/7 com IA',
     },
     {
       id: 'commerce',
       segment: 'Comércio',
       image: '/images/case-commerce.jpg',
-      headline: '+32% de conversão de leads em clientes',
+      imageWebp: '/images/case-commerce.webp',
+      width: 800,
+      height: 446,
+      headline: 'Qualificação instantânea e follow-up automatizado',
     },
   ];
 
@@ -38,12 +47,12 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
           {/* Left Column: Heading and Description (4 cols) */}
           <div className="lg:col-span-4 text-left space-y-4">
             <h2 className="text-3xl sm:text-4xl font-black text-[#0A1128] tracking-tight leading-tight">
-              Resultados Reais <br className="hidden sm:inline" />
-              para Empresas Reais
+              Aplicações Práticas <br className="hidden sm:inline" />
+              por Segmento
             </h2>
 
             <p className="text-sm text-[#52667D] leading-relaxed">
-              A METRYS já ajudou empresas de diferentes segmentos a ganhar eficiência, aumentar vendas e reduzir custos com tecnologia aplicada.
+              A arquitetura METRYS se adapta às rotinas comerciais e operacionais de diferentes segmentos corporativos com CRM, IA e integrações.
             </p>
 
             <div className="pt-2">
@@ -51,7 +60,7 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
                 onClick={onCtaClick}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E2E4A] hover:text-[#0A1128] group transition-colors"
               >
-                <span>Ver todos os casos</span>
+                <span>Explorar aplicações</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
@@ -71,11 +80,18 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
                 className="group relative h-72 sm:h-80 lg:h-88 rounded-2xl overflow-hidden border border-[#CBD5E1] shadow-card hover:shadow-card-hover cursor-pointer flex flex-col justify-between p-6 text-left"
               >
                 {/* Background Image */}
-                <img
-                  src={item.image}
-                  alt={item.segment}
-                  className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                />
+                <picture>
+                  <source srcSet={item.imageWebp} type="image/webp" />
+                  <img
+                    src={item.image}
+                    alt={item.segment}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                </picture>
 
                 {/* Dark Vignette Overlay for Readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A1128]/95 via-[#0A1128]/50 to-[#0A1128]/25" />
@@ -94,7 +110,7 @@ export const SegmentCasesSection: FC<SegmentCasesSectionProps> = ({ onCtaClick }
                   </h3>
 
                   <div className="inline-flex items-center gap-1 text-xs font-bold text-[#CBD7E5] group-hover:text-white transition-colors">
-                    <span>Ver case</span>
+                    <span>Solicitar demonstração</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
