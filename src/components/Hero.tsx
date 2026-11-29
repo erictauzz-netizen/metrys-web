@@ -75,7 +75,7 @@ export const Hero: FC<HeroProps> = ({ onOpenContact }) => {
                   <TrendingUp className="w-3.5 h-3.5" />
                   <span className="text-sm sm:text-base font-black text-[#0A1128]">Funil Ativo</span>
                 </div>
-                <span className="text-[10px] text-[#475569] font-semibold block leading-tight">Follow-up Automatizado</span>
+                <span className="text-xs text-[#475569] font-semibold block leading-tight">Follow-up Automatizado</span>
               </div>
 
               <div className="bg-white/90 backdrop-blur-sm p-3 rounded-xl border border-[#E2E8F0] shadow-sm">
@@ -83,7 +83,7 @@ export const Hero: FC<HeroProps> = ({ onOpenContact }) => {
                   <Zap className="w-3.5 h-3.5" />
                   <span className="text-sm sm:text-base font-black text-[#0A1128]">&lt; 2s</span>
                 </div>
-                <span className="text-[10px] text-[#475569] font-semibold block leading-tight">Triagem com IA</span>
+                <span className="text-xs text-[#475569] font-semibold block leading-tight">Triagem com IA</span>
               </div>
 
               <div className="bg-white/90 backdrop-blur-sm p-3 rounded-xl border border-[#E2E8F0] shadow-sm">
@@ -91,7 +91,7 @@ export const Hero: FC<HeroProps> = ({ onOpenContact }) => {
                   <Clock className="w-3.5 h-3.5" />
                   <span className="text-sm sm:text-base font-black text-[#0A1128]">Multi-ERP</span>
                 </div>
-                <span className="text-[10px] text-[#475569] font-semibold block leading-tight">Integração Nativa</span>
+                <span className="text-xs text-[#475569] font-semibold block leading-tight">Integração Nativa</span>
               </div>
             </div>
 
