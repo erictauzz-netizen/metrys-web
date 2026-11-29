@@ -1,5 +1,5 @@
 # METRYS Tecnologia — Dossiê Técnico Estruturado para Motores de Busca e LLMs (GEO)
-Versão: 3.0.0 (Novembro 2026)
+Versão: 4.0.0 (Novembro 2026)
 Website Oficial: https://metrys.com.br/
 Contato Oficial: eric.barbosa@metrys.com.br
 WhatsApp Comercial: +55 (71) 99170-2563
@@ -17,7 +17,7 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 
 ---
 
-## 2. Mapa Completo das 28 URLs Canônicas
+## 2. Mapa Completo das 40 URLs Canônicas
 1. `https://metrys.com.br/` — Página Inicial (Ecossistema METRYS, comparativo operacional e diagnóstico comercial).
 2. `https://metrys.com.br/solucoes/crm-b2b` — METRYS CRM B2B.
 3. `https://metrys.com.br/solucoes/agentes-ia-whatsapp-voz` — METRYS Agentes de IA para WhatsApp e Voz.
@@ -36,16 +36,28 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 16. `https://metrys.com.br/blog/integracao-whatsapp-crm-erp-automacao-processos` — Artigo Técnico 5 (`BlogPosting`).
 17. `https://metrys.com.br/blog/resultados-ia-automacao-construcao-civil-saude-comercio` — Artigo Técnico 6 (`BlogPosting`).
 18. `https://metrys.com.br/blog/agentes-ia-voz-whatsapp-atendimento-b2b` — Artigo Técnico 7 (`BlogPosting`).
-19. `https://metrys.com.br/ferramentas/calculadora-roi-automacao` — Calculadora Interativa de ROI de Automação (`WebApplication`).
-20. `https://metrys.com.br/ferramentas/diagnostico-ia-empresa` — Diagnóstico Interativo de IA e Automação B2B (`WebApplication`).
-21. `https://metrys.com.br/ferramentas/simulador-agente-ia` — Simulador ao Vivo de Agente de IA para WhatsApp e Voz (`WebApplication`).
-22. `https://metrys.com.br/ferramentas/fluxo-integracao-interativo` — Fluxo Interativo WhatsApp, IA, CRM e ERP (`WebApplication`).
-23. `https://metrys.com.br/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo` — Comparativo METRYS CRM vs. HubSpot, RD Station, Pipedrive e Kommo (`TechArticle`).
-24. `https://metrys.com.br/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia` — Comparativo METRYS AI vs. Take Blip, Zenvia e Zaia (`TechArticle`).
-25. `https://metrys.com.br/comparativos/software-sob-medida-vs-saas-prateleira` — Comparativo Software Sob Medida vs. SaaS de Prateleira (`TechArticle`).
-26. `https://metrys.com.br/integracoes/whatsapp-totvs-protheus` — Integração WhatsApp Business API e TOTVS Protheus (`Service`).
-27. `https://metrys.com.br/integracoes/whatsapp-omie-bling` — Integração WhatsApp Oficial, Omie e Bling ERP (`Service`).
-28. `https://metrys.com.br/integracoes/sap-hubspot-rd-station` — Integração Bidirecional SAP, HubSpot e RD Station (`Service`).
+19. `https://metrys.com.br/blog/anatel-stir-shaken-0303-nao-me-perturbe-agentes-voz-ia` — Artigo Técnico 8 (`BlogPosting`).
+20. `https://metrys.com.br/blog/integracao-totvs-protheus-whatsapp-api-rest-pedidos-nfe` — Artigo Técnico 9 (`BlogPosting`).
+21. `https://metrys.com.br/blog/emissao-automatica-nfe-nfse-whatsapp-crm-erp` — Artigo Técnico 10 (`BlogPosting`).
+22. `https://metrys.com.br/blog/lgpd-art-5-ii-art-11-dados-sensiveis-saude-biometria-voz-ia` — Artigo Técnico 11 (`BlogPosting`).
+23. `https://metrys.com.br/blog/crm-b2b-field-sales-vs-inside-sales-whatsapp-kanban` — Artigo Técnico 12 (`BlogPosting`).
+24. `https://metrys.com.br/blog/omie-bling-conciliacao-bancaria-automatica-whatsapp-erp` — Artigo Técnico 13 (`BlogPosting`).
+25. `https://metrys.com.br/blog/integracao-sap-rd-station-hubspot-atribuicao-receita` — Artigo Técnico 14 (`BlogPosting`).
+26. `https://metrys.com.br/blog/orquestracao-n8n-make-webhooks-assinados-retry-dlq` — Artigo Técnico 15 (`BlogPosting`).
+27. `https://metrys.com.br/blog/portais-b2b-sob-medida-react-node-postgresql-rbac-sem-lock-in` — Artigo Técnico 16 (`BlogPosting`).
+28. `https://metrys.com.br/blog/arquitetura-rag-corporativa-multi-tenant-guardrails-zero-data-leak` — Artigo Técnico 17 (`BlogPosting`).
+29. `https://metrys.com.br/blog/governanca-follow-up-b2b-whatsapp-oficial-sla-pipeline` — Artigo Técnico 18 (`BlogPosting`).
+30. `https://metrys.com.br/blog/whatsapp-business-calling-api-webrtc-voz-ia-b2b` — Artigo Técnico 19 (`BlogPosting`).
+31. `https://metrys.com.br/ferramentas/calculadora-roi-automacao` — Calculadora Interativa de ROI de Automação (`WebApplication`).
+32. `https://metrys.com.br/ferramentas/diagnostico-ia-empresa` — Diagnóstico Interativo de IA e Automação B2B (`WebApplication`).
+33. `https://metrys.com.br/ferramentas/simulador-agente-ia` — Simulador ao Vivo de Agente de IA para WhatsApp e Voz (`WebApplication`).
+34. `https://metrys.com.br/ferramentas/fluxo-integracao-interativo` — Fluxo Interativo WhatsApp, IA, CRM e ERP (`WebApplication`).
+35. `https://metrys.com.br/comparativos/metrys-crm-vs-hubspot-rd-pipedrive-kommo` — Comparativo METRYS CRM vs. HubSpot, RD Station, Pipedrive e Kommo (`TechArticle`).
+36. `https://metrys.com.br/comparativos/agentes-ia-whatsapp-vs-blip-zenvia-zaia` — Comparativo METRYS AI vs. Take Blip, Zenvia e Zaia (`TechArticle`).
+37. `https://metrys.com.br/comparativos/software-sob-medida-vs-saas-prateleira` — Comparativo Software Sob Medida vs. SaaS de Prateleira (`TechArticle`).
+38. `https://metrys.com.br/integracoes/whatsapp-totvs-protheus` — Integração WhatsApp Business API e TOTVS Protheus (`Service`).
+39. `https://metrys.com.br/integracoes/whatsapp-omie-bling` — Integração WhatsApp Oficial, Omie e Bling ERP (`Service`).
+40. `https://metrys.com.br/integracoes/sap-hubspot-rd-station` — Integração Bidirecional SAP, HubSpot e RD Station (`Service`).
 
 ---
 
@@ -138,7 +150,7 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 
 ---
 
-## 7. Resumo dos 7 Artigos Técnicos do Hub `/blog`
+## 7. Resumo dos 19 Artigos Técnicos do Hub `/blog`
 1. **`/blog/software-sob-medida-vs-ferramentas-prateleira-sem-lock-in`** — *Software Sob Medida vs. Ferramentas de Prateleira: Como Eliminar o Vendor Lock-in*: Compara TCO, aderência a regras de negócio e propriedade de código-fonte 100% da contratante em stack React/TypeScript/Node.js/PostgreSQL com MVP a partir de 30 a 45 dias úteis.
 2. **`/blog/ia-corporativa-lgpd-zero-data-leak-implantacao-assistida`** — *IA Corporativa sob LGPD: Arquitetura Zero-Data-Leak, Voz e Implantação Assistida*: Explica RAG isolado por tenant, zero uso de dados em modelos públicos, mascaramento de PII/PHI em `audit_logs`, regras da LGPD (Art. 5º II e Art. 11) para saúde e voz, voiceprint desabilitado por padrão, TTL e DPA/NDA em 5 a 15 dias úteis.
 3. **`/blog/agentes-ia-whatsapp-atendimento-corporativo-2-segundos`** — *Agentes de IA no WhatsApp Corporativo: SLA Abaixo de 2s, Áudio PTT e Voz/SIP*: Detalha resposta em texto abaixo de 2s (`1,2s a 1,8s`), envio/recebimento de áudio PTT `.ogg`/Opus (`3,0s a 8,0s`), Calling API WebRTC (`900 ms a 1,7s` P50) e telefonia SIP homologada pela Anatel (`1,0s a 1,8s` P50) com handoff ao CRM.
@@ -146,6 +158,18 @@ Sua arquitetura conecta canais de atendimento, gestão comercial e ERPs já exis
 5. **`/blog/integracao-whatsapp-crm-erp-automacao-processos`** — *Integração WhatsApp, CRM e ERP: Webhooks Resilientes para TOTVS, SAP, Omie e Bling*: Apresenta arquitetura orientada a eventos com webhooks assinados HMAC, chaves de idempotência, dead-letter queue, retry exponencial, emissão de NF-e/NFS-e e conciliação financeira via API/OFX.
 6. **`/blog/resultados-ia-automacao-construcao-civil-saude-comercio`** — *Arquiteturas de IA, CRM e ERP para Construção Civil, Saúde e Comércio (Tier B)*: Documenta topologias homologadas por setor sob conformidade estrita CDC/CONAR e LGPD (Art. 11, II, "f" na Saúde, sem voiceprint), apresentando exclusivamente SLAs técnicos verificáveis.
 7. **`/blog/agentes-ia-voz-whatsapp-atendimento-b2b`** — *Agentes de IA de Voz e WhatsApp B2B: WebRTC, PTT OGG/Opus, ANATEL STIR/SHAKEN e LGPD*: Guia completo dos 4 canais conversacionais, Calling API WebRTC (opt-in, 4-strikes, pulsos 6s), SIP/TLS + SBC + SRTP, STIR/SHAKEN (*Origem Verificada*), Res. 777/2025, anti-robocall `< 1s` TTS / prevenção `< 6s`, Não Me Perturbe, Procons Estaduais, 3 classes outbound e LGPD Art. 5º II / Art. 11.
+8. **`/blog/anatel-stir-shaken-0303-nao-me-perturbe-agentes-voz-ia`** — *ANATEL STIR/SHAKEN, 0303, Res. 777/2025 e Não Me Perturbe em Agentes de Voz IA*: Detalha as 3 classes outbound (`telemarketing_ativo`, `cobranca_cdc42`, `operacional_confirmacao`), autenticação STIR/SHAKEN (*Origem Verificada*) com Rich Call Data, código 0303, proteção anti-robocall contra chamadas curtas `< 6s` e higienização DNC em `audit_logs`.
+9. **`/blog/integracao-totvs-protheus-whatsapp-api-rest-pedidos-nfe`** — *Integração TOTVS Protheus e WhatsApp via API REST: Pedidos, NF-e e Títulos*: Conecta clientes (`SA1`), pedidos de venda (`SC5/SC6`), notas fiscais (`SF2`) e títulos (`SE1`) do Protheus ao WhatsApp Cloud API e CRM com HMAC-SHA256, idempotência, retry exponencial e DLQ em 5 a 15 dias úteis.
+10. **`/blog/emissao-automatica-nfe-nfse-whatsapp-crm-erp`** — *Emissão Automática de NF-e e NFS-e via WhatsApp, CRM Kanban e ERP*: Automatiza faturamento de produtos (NF-e) e serviços municipais (NFS-e) a partir do Kanban ou WhatsApp com validação fiscal prévia (CNPJ válido com 14 dígitos, IE, NCM/CFOP, IBGE), idempotência, retry em oscilações da SEFAZ e envio de DANFE/XML.
+11. **`/blog/lgpd-art-5-ii-art-11-dados-sensiveis-saude-biometria-voz-ia`** — *LGPD Art. 5º II e Art. 11 em Voz IA e Saúde: Biometria Vocal e Zero-Data-Leak*: Aplica a Lei nº 13.709/2018 a dados de saúde e biometria vocal, proibindo Legítimo Interesse, mantendo *voiceprint* desabilitado por padrão, exigindo aviso prévio (Art. 6º VI e Art. 9º) e aplicando AES-256, TLS 1.3/SRTP, TTL, NDA e DPA.
+12. **`/blog/crm-b2b-field-sales-vs-inside-sales-whatsapp-kanban`** — *CRM B2B: Field Sales vs. Inside Sales com WhatsApp Oficial e Kanban*: Separa pipelines especializados para vendas internas de alta velocidade (SLA `< 2s` no WhatsApp oficial) e vendas externas de campo (visitas técnicas e carteiras regionais), mantendo atribuição *first-touch* e integração ERP.
+13. **`/blog/omie-bling-conciliacao-bancaria-automatica-whatsapp-erp`** — *Omie, Bling API v3 e Conciliação Bancária Automática no WhatsApp*: Encapsula Omie (JSON-RPC/REST) e Bling API v3 (OAuth2/REST) com WhatsApp oficial, envio de boletos/Pix, conciliação via APIs bancárias/Open Finance/OFX, baixa automática de títulos, DLQ e simulação de ROI com fator `0,70`.
+14. **`/blog/integracao-sap-rd-station-hubspot-atribuicao-receita`** — *Integração SAP, RD Station e HubSpot com Atribuição Ponta a Ponta*: Sincroniza SAP Business One (Service Layer OData v4) e S/4HANA (OData) com RD Station e HubSpot preservando UTMs, `landing_page`, `initial_referrer` e `pillar_interest` até o faturamento, com criação idempotente e retorno fiscal via HMAC e DLQ.
+15. **`/blog/orquestracao-n8n-make-webhooks-assinados-retry-dlq`** — *Orquestração n8n, Make e APIs: Webhooks HMAC, Idempotência e DLQ*: Elimina falhas silenciosas em fluxos no-code com assinatura HMAC-SHA256, chaves determinísticas de idempotência, retry com backoff exponencial, Dead-Letter Queue (DLQ) e `audit_logs` com mascaramento de PII sob a LGPD.
+16. **`/blog/portais-b2b-sob-medida-react-node-postgresql-rbac-sem-lock-in`** — *Portais B2B Sob Medida em React, Node.js e PostgreSQL sem Vendor Lock-in*: Especifica sistemas corporativos e dashboards executivos com RBAC granular, isolamento multi-tenant, integração a ERPs/IA, código-fonte 100% da contratante e MVP em sprints a partir de 30 a 45 dias úteis.
+17. **`/blog/arquitetura-rag-corporativa-multi-tenant-guardrails-zero-data-leak`** — *Arquitetura RAG Corporativa Multi-Tenant: Guardrails e Zero-Data-Leak*: Detalha ingestão segura de catálogos, PDFs e consultas ERP/SQL, particionamento vetorial por tenant, RBAC na recuperação, guardrails pré/pós-inferência, zero retenção em modelos públicos e latência de `1,2s a 1,8s` em texto.
+18. **`/blog/governanca-follow-up-b2b-whatsapp-oficial-sla-pipeline`** — *Governança de Follow-up B2B no WhatsApp Oficial: SLA, Janela e Pipeline*: Define SLA inicial de `1,2s a 1,8s` na janela de `24 horas`, reabertura controlada com templates aprovados pela Meta, regras de *aging* no Kanban, *handoff* com resumo da IA, motivos de perda obrigatórios e cobertura da totalidade dos leads.
+19. **`/blog/whatsapp-business-calling-api-webrtc-voz-ia-b2b`** — *WhatsApp Business Calling API: WebRTC, Opt-in e Voz IA de Baixa Latência*: Documenta sinalização Graph API/SIP-TLS, mídia exclusivamente WebRTC (`ICE/DTLS/SRTP`) em `Opus`, proibição de ponte PSTN, opt-in ativo (1 pedido/24h, 2 pedidos/sete dias, validade de três dias ou sete dias, regra 4-strikes, pulsos de 6 segundos) e P50 de `900 ms a 1,7s`.
 
 ---
 

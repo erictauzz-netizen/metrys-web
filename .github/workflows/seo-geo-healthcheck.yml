@@ -1,0 +1,95 @@
+name: SEO & GEO Continuous Healthcheck
+
+on:
+  schedule:
+    - cron: '0 10 * * 1'
+  workflow_dispatch:
+
+jobs:
+  healthcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify Live SEO & GEO Technical Health (Section 7.4)
+        run: |
+          node -e '
+            const assert = (cond, msg) => {
+              if (!cond) {
+                console.error("FAIL:", msg);
+                process.exit(1);
+              }
+            };
+
+            async function main() {
+              const base = "https://metrys.com.br";
+
+              // 1. 1-hop permanent redirect www -> apex
+              const wwwRes = await fetch("https://www.metrys.com.br/", { redirect: "manual" });
+              assert([301, 308].includes(wwwRes.status), `Expected 301/308 from www, got ${wwwRes.status}`);
+              const loc = wwwRes.headers.get("location") || "";
+              assert(loc === "https://metrys.com.br/" || loc === "https://metrys.com.br", `Unexpected www redirect Location: ${loc}`);
+              console.log(`PASS: www -> apex (${wwwRes.status} -> ${loc})`);
+
+              // 2. sitemap.xml (>= 40 canonical URLs, zero #fragments)
+              const smRes = await fetch(`${base}/sitemap.xml`);
+              assert(smRes.status === 200, `sitemap.xml HTTP ${smRes.status}`);
+              const smXml = await smRes.text();
+              const locs = [...smXml.matchAll(/<loc>\s*(https:\/\/[^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+              assert(locs.length >= 40, `Expected >= 40 URLs in sitemap.xml, got ${locs.length}`);
+              assert(!locs.some((u) => u.includes("#")), "sitemap.xml must not contain # fragments");
+              console.log(`PASS: sitemap.xml (${locs.length} canonical URLs)`);
+
+              // 3. robots.txt allows Google, Bing & AI bots and blocks /api/
+              const robRes = await fetch(`${base}/robots.txt`);
+              assert(robRes.status === 200, `robots.txt HTTP ${robRes.status}`);
+              assert((robRes.headers.get("content-type") || "").includes("text/plain"), "robots.txt must be text/plain");
+              const robTxt = await robRes.text();
+              for (const bot of ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended"]) {
+                assert(robTxt.includes(bot), `robots.txt missing ${bot}`);
+              }
+              assert(robTxt.includes("Disallow: /api/"), "robots.txt missing Disallow: /api/");
+              console.log("PASS: robots.txt bots & Disallow: /api/");
+
+              // 4. llms.txt, llms-full.txt & IndexNow key file as text/plain
+              for (const txtPath of ["/llms.txt", "/llms-full.txt", "/83388b28bf43583acfa8178c8f4fa54d.txt"]) {
+                const res = await fetch(`${base}${txtPath}`);
+                assert(res.status === 200, `${txtPath} HTTP ${res.status}`);
+                const ct = res.headers.get("content-type") || "";
+                assert(ct.includes("text/plain"), `${txtPath} expected text/plain, got ${ct}`);
+                const body = (await res.text()).trim();
+                assert(body.length > 0 && !body.startsWith("<!doctype"), `${txtPath} returned HTML or empty body`);
+                if (txtPath.endsWith("83388b28bf43583acfa8178c8f4fa54d.txt")) {
+                  assert(body === "83388b28bf43583acfa8178c8f4fa54d", "IndexNow key mismatch");
+                }
+              }
+              console.log("PASS: llms.txt, llms-full.txt & IndexNow key text/plain");
+
+              // 5. Real HTTP 404 on unknown route
+              const notFoundRes = await fetch(`${base}/rota-inexistente-healthcheck-404`);
+              assert(notFoundRes.status === 404, `Expected HTTP 404 on unknown route, got ${notFoundRes.status}`);
+              console.log("PASS: real HTTP 404");
+
+              // 6. X-Robots-Tag: noindex on /api/lead
+              const apiRes = await fetch(`${base}/api/lead`);
+              const xRobots = apiRes.headers.get("x-robots-tag") || "";
+              assert(/noindex/i.test(xRobots), `/api/lead missing X-Robots-Tag: noindex (got "${xRobots}")`);
+              console.log(`PASS: /api/lead X-Robots-Tag (${xRobots})`);
+
+              // 7. Key SSG HTML routes (200, <h1>, clean Tier B markers)
+              for (const route of ["/", "/blog", "/seguranca-lgpd", "/ferramentas/calculadora-roi-automacao", "/integracoes/whatsapp-totvs-protheus"]) {
+                const res = await fetch(`${base}${route}`);
+                assert(res.status === 200, `${route} HTTP ${res.status}`);
+                const html = await res.text();
+                assert(/<h1\b/i.test(html), `${route} missing SSG <h1>`);
+                assert(!/"price"\s*:\s*"0"/.test(html), `${route} contains price: 0`);
+                assert(!/comercial@metrys\.com\.br/i.test(html), `${route} contains deprecated comercial@`);
+                assert(!/\[PREENCHER/i.test(html), `${route} contains [PREENCHER]`);
+              }
+              console.log("PASS: Key SSG HTML routes & compliance markers");
+            }
+
+            main().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
+          '
