@@ -161,7 +161,7 @@ export const BlogIndexPage: FC<BlogIndexPageProps> = ({
                   Artigos Técnicos por Pilar de Engenharia
                 </h2>
                 <p className="text-xs sm:text-sm text-[#475569]">
-                  Exibindo {visiblePosts.length} de {posts.length} publicações técnicas em conformidade Tier B.
+                  Exibindo {visiblePosts.length} de {posts.length} guias técnicos de engenharia e negócios.
                 </p>
               </div>
 
@@ -175,7 +175,7 @@ export const BlogIndexPage: FC<BlogIndexPageProps> = ({
                   type="button"
                   aria-pressed={activePillar === 'all'}
                   onClick={() => setActivePillar('all')}
-                  className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128] ${
+                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128] ${
                     activePillar === 'all'
                       ? 'bg-[#0A1128] text-white border-[#0A1128]'
                       : 'bg-[#F8FAFC] text-[#0A1128] border-[#CBD5E1] hover:bg-[#F1F5F9]'
@@ -191,7 +191,7 @@ export const BlogIndexPage: FC<BlogIndexPageProps> = ({
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setActivePillar(pillar.id)}
-                      className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128] ${
+                      className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128] ${
                         isActive
                           ? 'bg-[#0A1128] text-white border-[#0A1128]'
                           : 'bg-[#F8FAFC] text-[#0A1128] border-[#CBD5E1] hover:bg-[#F1F5F9]'

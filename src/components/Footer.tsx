@@ -17,7 +17,7 @@ export const Footer: FC<FooterProps> = ({ currentPath }) => {
   };
 
   return (
-    <footer className="relative bg-[#0A1128] text-white pt-10 pb-6 text-left border-t border-[#1E2E4A]">
+    <footer className="relative bg-[#0A1128] text-white pt-10 pb-24 md:pb-8 text-left border-t border-[#1E2E4A]">
       <div className="max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
         
         {/* Main Grid: Compact, proportional layout */}
@@ -148,7 +148,7 @@ export const Footer: FC<FooterProps> = ({ currentPath }) => {
                 </a>
               </li>
               <li className="pt-1">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#1E2E4A] text-emerald-400 border border-emerald-500/30 text-[10px] font-display font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1E2E4A] text-emerald-400 border border-emerald-500/30 text-[11px] font-display font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Sistemas Operacionais
                 </span>
@@ -254,10 +254,10 @@ export const Footer: FC<FooterProps> = ({ currentPath }) => {
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1 text-[11px] font-bold text-[#CBD7E5] hover:text-white bg-[#111D38] border border-[#1E2E4A] px-3 py-1.5 rounded-lg transition-colors"
+            className="min-h-[44px] flex items-center gap-1.5 text-xs font-bold text-[#CBD7E5] hover:text-white bg-[#111D38] border border-[#1E2E4A] px-4 py-2 rounded-lg transition-colors"
           >
             <span>Voltar ao topo</span>
-            <ArrowUp className="w-3 h-3" />
+            <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
 

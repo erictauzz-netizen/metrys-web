@@ -33,7 +33,7 @@ export const FaqSection: FC = () => {
   };
 
   return (
-    <section id="faq" className="py-24 relative bg-[#F8FAFC] border-b border-[#E2E8F0]">
+    <section id="faq" className="py-14 md:py-24 relative bg-[#F8FAFC] border-b border-[#E2E8F0]">
       <div className="max-w-[1200px] 2xl:max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12">
         
         {/* Header */}
@@ -85,7 +85,7 @@ export const FaqSection: FC = () => {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <div className="px-5 sm:px-6 pb-6 text-xs sm:text-sm text-[#52667D] leading-relaxed border-t border-[#F1F5F9] pt-4">
+                      <div className="px-5 sm:px-6 pb-6 text-sm text-[#475569] leading-relaxed border-t border-[#F1F5F9] pt-4">
                         {faq.a}
                       </div>
                     </motion.div>

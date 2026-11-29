@@ -50,7 +50,7 @@ export const SolutionsPillBanners: FC<SolutionsPillBannersProps> = () => {
   return (
     <section className="relative -mt-6 sm:-mt-10 lg:-mt-12 z-20 max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
       <h2 className="sr-only">Módulos e Soluções do Ecossistema METRYS</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         {items.map((item) => {
           const Icon = item.icon;
           return (
@@ -60,7 +60,7 @@ export const SolutionsPillBanners: FC<SolutionsPillBannersProps> = () => {
               onClick={() => updatePillarInterest(item.id)}
               whileHover={{ y: -4, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
-              className="group cursor-pointer bg-white/95 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-[#CBD5E1] shadow-card hover:shadow-card-hover hover:border-[#0A1128] transition-all duration-200 flex items-center justify-between gap-4 text-left relative overflow-hidden"
+              className="group cursor-pointer bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-[#CBD5E1] shadow-card hover:shadow-card-hover hover:border-[#0A1128] transition-all duration-200 flex items-center justify-between gap-3.5 sm:gap-4 text-left relative overflow-hidden"
             >
               {/* Top subtle highlight */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#0A1128] transition-colors" />
@@ -77,7 +77,7 @@ export const SolutionsPillBanners: FC<SolutionsPillBannersProps> = () => {
                     {item.title}
                   </h3>
                 </div>
-                <p className="text-[11px] text-[#475569] leading-snug line-clamp-2">
+                <p className="text-xs sm:text-xs text-[#475569] leading-snug line-clamp-2">
                   {item.description}
                 </p>
               </div>

@@ -14,16 +14,16 @@ export const MetrysLogo: FC<MetrysLogoProps> = ({
   showTagline = true,
 }) => {
   const sizeMap = {
-    sm: { icon: 'w-8 h-8', text: 'text-xl', tag: 'text-[8.5px]' },
-    md: { icon: 'w-11 h-11', text: 'text-2xl sm:text-3xl', tag: 'text-[9.5px]' },
-    lg: { icon: 'w-16 h-16', text: 'text-4xl', tag: 'text-xs' },
-    xl: { icon: 'w-24 h-24', text: 'text-6xl', tag: 'text-sm' },
+    sm: { icon: 'w-8 h-8', text: 'text-xl', tag: 'text-[11px] tracking-[0.12em]' },
+    md: { icon: 'w-9 h-9 sm:w-11 sm:h-11', text: 'text-xl sm:text-3xl', tag: 'text-[11px] tracking-[0.12em] sm:tracking-[0.2em]' },
+    lg: { icon: 'w-16 h-16', text: 'text-4xl', tag: 'text-xs tracking-[0.22em]' },
+    xl: { icon: 'w-24 h-24', text: 'text-6xl', tag: 'text-sm tracking-[0.22em]' },
   };
 
   const { icon, text, tag } = sizeMap[size];
 
   return (
-    <div className={`flex items-center gap-3.5 select-none ${className}`}>
+    <div className={`flex items-center gap-2.5 sm:gap-3.5 select-none ${className}`}>
       {/* Geometric Faceted Origami "M" Logo */}
       <div className={`relative ${icon} flex-shrink-0 transition-transform duration-200`}>
         <svg
@@ -87,7 +87,7 @@ export const MetrysLogo: FC<MetrysLogoProps> = ({
           </div>
           {showTagline && (
             <span
-              className={`font-bold tracking-[0.22em] text-[#52667D] uppercase ${tag} leading-tight mt-1`}
+              className={`hidden sm:block font-bold text-[#52667D] uppercase ${tag} leading-tight mt-1`}
             >
               TECNOLOGIA QUE MOVE NEGÓCIOS
             </span>

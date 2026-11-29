@@ -53,7 +53,13 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
     }
   };
 
-  const otherPosts = BLOG_POSTS.filter((item) => item.slug !== resolvedPost.slug).slice(0, 3);
+  const samePillarPosts = BLOG_POSTS.filter(
+    (item) => item.slug !== resolvedPost.slug && item.pillar === resolvedPost.pillar
+  );
+  const otherPillarPosts = BLOG_POSTS.filter(
+    (item) => item.slug !== resolvedPost.slug && item.pillar !== resolvedPost.pillar
+  );
+  const otherPosts = [...samePillarPosts, ...otherPillarPosts].slice(0, 3);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0A1128] flex flex-col font-sans selection:bg-[#0A1128] selection:text-white">
@@ -74,10 +80,10 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
           </div>
         </div>
 
-        {/* Article Header & TL;DR */}
-        <section className="py-10 sm:py-14">
+        {/* Article Header & Answer-First Summary */}
+        <section className="py-6 sm:py-12">
           <div className="max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
-            <div className="max-w-4xl space-y-6">
+            <div className="max-w-3xl space-y-4 sm:space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#CBD5E1] shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-[#1E2E4A]" aria-hidden="true" />
                 <span className="text-[11px] sm:text-xs font-black tracking-widest text-[#0A1128] uppercase font-display">
@@ -120,11 +126,11 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
                 </span>
               </div>
 
-              {/* TL;DR Answer-First Card */}
-              <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm space-y-4">
+              {/* Answer-First Executive Summary Card */}
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm space-y-3 sm:space-y-4">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#1E2E4A] uppercase tracking-wider">
                   <BookOpen className="w-4 h-4 text-[#1E2E4A]" aria-hidden="true" />
-                  <span>Resumo Executivo (TL;DR)</span>
+                  <span>Resumo Executivo</span>
                 </div>
                 <ul className="space-y-2.5">
                   {resolvedPost.tldr.map((item) => (
@@ -156,7 +162,7 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] hover:bg-[#0A1128] text-xs font-bold text-[#0A1128] hover:text-white border border-[#CBD5E1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128]"
+                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F8FAFC] hover:bg-[#0A1128] text-xs font-bold text-[#0A1128] hover:text-white border border-[#CBD5E1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1128]"
                 >
                   <span>
                     {idx + 1}. {section.heading}
@@ -178,7 +184,7 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
                 className={`scroll-mt-24 py-10 sm:py-12 ${isAltBg ? 'bg-[#F8FAFC]' : 'bg-white'}`}
               >
                 <div className="max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
-                  <div className="max-w-4xl space-y-6">
+                  <div className="max-w-3xl space-y-5 sm:space-y-6">
                     <h2 className="text-2xl sm:text-3xl font-black text-[#0A1128] tracking-tight">
                       {section.heading}
                     </h2>
@@ -226,10 +232,10 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
 
                     {/* Optional Semantic HTML Table */}
                     {section.table && (
-                      <div className="overflow-x-auto rounded-2xl border border-[#CBD5E1] shadow-sm">
-                        <table className="w-full text-left border-collapse bg-white">
+                      <div className="md:overflow-x-auto md:rounded-2xl md:border md:border-[#CBD5E1] md:shadow-sm">
+                        <table className="block md:table w-full text-left border-collapse md:bg-white">
                           <caption className="sr-only">{section.table.caption}</caption>
-                          <thead className="bg-[#0A1128] text-white">
+                          <thead className="hidden md:table-header-group bg-[#0A1128] text-white">
                             <tr>
                               {section.table.headers.map((header, hIdx) => (
                                 <th
@@ -248,27 +254,35 @@ export const BlogPostPage: FC<BlogPostPageProps> = ({
                               ))}
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#E2E8F0]">
+                          <tbody className="block md:table-row-group space-y-4 md:space-y-0 md:divide-y md:divide-[#E2E8F0]">
                             {section.table.rows.map((row, rIdx) => (
-                              <tr key={`${rIdx}-${row[0]}`} className="hover:bg-[#F8FAFC] transition-colors">
+                              <tr
+                                key={`${rIdx}-${row[0]}`}
+                                className="block md:table-row rounded-2xl md:rounded-none border border-[#CBD5E1] md:border-0 bg-white overflow-hidden shadow-sm md:shadow-none hover:bg-[#F8FAFC] transition-colors"
+                              >
                                 {row.map((cell, cIdx) =>
                                   cIdx === 0 ? (
                                     <th
                                       key={`${cIdx}-${cell}`}
                                       scope="row"
-                                      className="px-5 py-4 text-xs sm:text-sm font-bold text-[#0A1128] align-top"
+                                      className="block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm font-black md:font-bold text-white md:text-[#0A1128] bg-[#0A1128] md:bg-transparent align-top"
                                     >
                                       {cell}
                                     </th>
                                   ) : (
                                     <td
                                       key={`${cIdx}-${cell}`}
-                                      className={`px-5 py-4 text-xs sm:text-sm align-top ${
+                                      className={`block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm border-t border-[#E2E8F0] md:border-t-0 align-top ${
                                         cIdx === row.length - 1
                                           ? 'font-semibold text-[#0A1128] bg-emerald-50/40'
                                           : 'text-[#334155]'
                                       }`}
                                     >
+                                      {section.table?.headers[cIdx] && (
+                                        <span className="block md:hidden text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1">
+                                          {section.table.headers[cIdx]}
+                                        </span>
+                                      )}
                                       {cell}
                                     </td>
                                   )

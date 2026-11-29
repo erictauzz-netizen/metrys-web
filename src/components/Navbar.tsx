@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, type FC, type MouseEvent, type FocusEvent, type KeyboardEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MetrysLogo } from './MetrysLogo';
+import { MobileStickyBar } from './MobileStickyBar';
 import { Menu, X, ArrowUpRight, PhoneCall, ChevronDown } from 'lucide-react';
 
 interface NavbarProps {
@@ -129,6 +130,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
         : normalizedPath === link.href || (link.href === '/blog' && normalizedPath.startsWith('/blog/'));
 
   return (
+    <>
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled
@@ -311,7 +313,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
                       <div className="bg-white rounded-xl border border-[#CBD5E1] shadow-xl p-4 grid grid-cols-3 gap-4">
                         {RESOURCE_GROUPS.map((group) => (
                           <div key={group.title} className="space-y-1.5">
-                            <span className="block px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#475569]">
+                            <span className="block px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                               {group.title}
                             </span>
                             <div className="space-y-1">
@@ -367,11 +369,19 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
             </button>
           </div>
 
-          {/* Mobile & Tablet Menu Button */}
-          <div className="flex lg:hidden items-center gap-2">
+          {/* Mobile & Tablet Actions + Menu Button */}
+          <div className="flex lg:hidden items-center gap-2 flex-shrink-0">
             <button
+              type="button"
+              onClick={onOpenContact}
+              className="sm:hidden inline-flex items-center justify-center gap-1 px-3 min-h-[44px] text-xs font-bold uppercase tracking-wider text-white bg-[#0A1128] hover:bg-[#1E2E4A] rounded-lg shadow-sm transition-colors active:scale-95 whitespace-nowrap"
+            >
+              <span>Orçamento</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-[#0A1128] bg-white border border-[#E2E8F0] rounded-lg"
+              className="w-11 h-11 inline-flex items-center justify-center text-[#0A1128] bg-white border border-[#E2E8F0] rounded-lg"
               aria-label="Menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -388,8 +398,22 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="lg:hidden mt-3 pt-3 pb-4 px-3 bg-white border border-[#E2E8F0] rounded-xl space-y-2 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto"
+              className="lg:hidden mt-3 pt-3 pb-4 px-3 bg-white border border-[#E2E8F0] rounded-xl space-y-2 shadow-xl max-h-[calc(100vh-5.5rem)] overflow-y-auto"
             >
+              <div className="pb-3 border-b border-[#E2E8F0]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenContact();
+                  }}
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold text-white bg-[#0A1128] hover:bg-[#1E2E4A]"
+                >
+                  <PhoneCall className="w-4 h-4" />
+                  Agendar Reunião
+                </button>
+              </div>
+
               <div className="pb-2 border-b border-[#E2E8F0] space-y-1">
                 <span className="block px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                   Páginas de Solução
@@ -399,7 +423,7 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
                     key={sol.href}
                     href={sol.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-sm font-semibold text-[#0A1128] hover:bg-[#F1F5F9] rounded-lg transition-colors"
+                    className="block px-3 py-2.5 text-sm font-semibold text-[#0A1128] hover:bg-[#F1F5F9] rounded-lg transition-colors"
                   >
                     {sol.name}
                   </a>
@@ -434,29 +458,25 @@ export const Navbar: FC<NavbarProps> = ({ onOpenContact, currentPath }) => {
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="block px-3 py-2 text-sm font-semibold text-[#0A1128] hover:bg-[#F1F5F9] rounded-lg transition-colors"
+                      className="block px-3 py-2.5 text-sm font-semibold text-[#0A1128] hover:bg-[#F1F5F9] rounded-lg transition-colors"
                     >
                       {item.name}
                     </a>
                   ))}
                 </div>
               ))}
-              <div className="pt-2 border-t border-[#E2E8F0]">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenContact();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold text-white bg-[#0A1128] hover:bg-[#1E2E4A]"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  Agendar Reunião
-                </button>
-              </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
     </header>
+    {normalizedPath !== '/404' && (
+      <MobileStickyBar
+        onOpenContact={onOpenContact}
+        currentPath={normalizedPath || '/'}
+        hidden={mobileMenuOpen}
+      />
+    )}
+    </>
   );
 };

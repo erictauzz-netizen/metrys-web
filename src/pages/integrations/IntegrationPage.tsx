@@ -197,10 +197,10 @@ export const IntegrationPage: FC<IntegrationPageProps> = ({ meta }) => {
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-[#CBD5E1] shadow-sm">
-              <table className="w-full text-left border-collapse bg-white">
+            <div className="md:overflow-x-auto md:rounded-2xl md:border md:border-[#CBD5E1] md:shadow-sm">
+              <table className="block md:table w-full text-left border-collapse md:bg-white">
                 <caption className="sr-only">{content.flowTable.caption}</caption>
-                <thead className="bg-[#0A1128] text-white">
+                <thead className="hidden md:table-header-group bg-[#0A1128] text-white">
                   <tr>
                     <th scope="col" className="px-5 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider">
                       Entidade / Evento
@@ -225,19 +225,34 @@ export const IntegrationPage: FC<IntegrationPageProps> = ({ meta }) => {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
+                <tbody className="block md:table-row-group space-y-4 md:space-y-0 md:divide-y md:divide-[#E2E8F0]">
                   {content.flowTable.rows.map((row) => (
-                    <tr key={row.entity} className="hover:bg-[#F8FAFC] transition-colors">
-                      <th scope="row" className="px-5 py-4 text-xs sm:text-sm font-bold text-[#0A1128] align-top">
+                    <tr
+                      key={row.entity}
+                      className="block md:table-row rounded-2xl md:rounded-none border border-[#CBD5E1] md:border-0 bg-white overflow-hidden shadow-sm md:shadow-none hover:bg-[#F8FAFC] transition-colors"
+                    >
+                      <th
+                        scope="row"
+                        className="block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm font-black md:font-bold text-white md:text-[#0A1128] bg-[#0A1128] md:bg-transparent align-top"
+                      >
                         {row.entity}
                       </th>
-                      <td className="px-5 py-4 text-xs sm:text-sm font-semibold text-[#1E2E4A] align-top">
+                      <td className="block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm font-semibold text-[#1E2E4A] border-t border-[#E2E8F0] md:border-t-0 align-top">
+                        <span className="block md:hidden text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1">
+                          Sentido do Fluxo
+                        </span>
                         {row.direction}
                       </td>
-                      <td className="px-5 py-4 text-xs sm:text-sm text-[#475569] align-top">
+                      <td className="block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm text-[#475569] border-t border-[#E2E8F0] md:border-t-0 align-top">
+                        <span className="block md:hidden text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1">
+                          Mecanismo Técnico
+                        </span>
                         {row.mechanism}
                       </td>
-                      <td className="px-5 py-4 text-xs sm:text-sm font-medium text-[#0A1128] align-top bg-emerald-50/40">
+                      <td className="block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm font-medium text-[#0A1128] border-t border-[#E2E8F0] md:border-t-0 align-top bg-emerald-50/40">
+                        <span className="block md:hidden text-[11px] font-bold uppercase tracking-wider text-emerald-800 mb-1">
+                          Confiabilidade &amp; Auditoria
+                        </span>
                         {row.reliability}
                       </td>
                     </tr>

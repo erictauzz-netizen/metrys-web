@@ -1,6 +1,6 @@
 import { useState, type FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { XCircle, CheckCircle2, Clock, Users, Zap, ShieldAlert, Sparkles, ArrowRight, ArrowRightLeft } from 'lucide-react';
+import { XCircle, CheckCircle2, Clock, Users, Zap, ShieldAlert, Sparkles, ArrowRight, ArrowRightLeft, ChevronDown } from 'lucide-react';
 
 interface BeforeAfterComparisonProps {
   onCtaClick?: () => void;
@@ -8,6 +8,7 @@ interface BeforeAfterComparisonProps {
 
 export const BeforeAfterComparison: FC<BeforeAfterComparisonProps> = ({ onCtaClick }) => {
   const [viewMode, setViewMode] = useState<'split' | 'after' | 'before'>('split');
+  const [showMobileCards, setShowMobileCards] = useState(false);
 
   const comparisonItems = [
     {
@@ -69,7 +70,7 @@ export const BeforeAfterComparison: FC<BeforeAfterComparisonProps> = ({ onCtaCli
   ];
 
   return (
-    <section className="py-24 relative bg-white border-b border-[#E2E8F0]">
+    <section className="py-14 md:py-24 relative bg-white border-b border-[#E2E8F0]">
       <div className="max-w-[1520px] 2xl:max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
         
         {/* Header */}
@@ -88,14 +89,14 @@ export const BeforeAfterComparison: FC<BeforeAfterComparisonProps> = ({ onCtaCli
             Não se trata apenas de algoritmos. Trata-se de dar fôlego para sua equipe comercial e operacional trabalhar com tranquilidade, velocidade e precisão.
           </p>
 
-          {/* View Mode Toggle Controls */}
-          <div className="inline-flex items-center p-1.5 rounded-2xl bg-[#F1F5F9] border border-[#CBD5E1] shadow-inner mt-6">
+          {/* View Mode Toggle Controls (Desktop / when mobile cards expanded) */}
+          <div className={`${showMobileCards ? 'inline-flex' : 'hidden md:inline-flex'} flex-wrap items-center justify-center p-1.5 rounded-2xl bg-[#F1F5F9] border border-[#CBD5E1] shadow-inner mt-6`}>
             <button
               onClick={() => setViewMode('split')}
-              className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                 viewMode === 'split'
                   ? 'bg-[#0A1128] text-white shadow-sm'
-                  : 'text-[#64748B] hover:text-[#0A1128]'
+                  : 'text-[#475569] hover:text-[#0A1128]'
               }`}
             >
               <span className="inline-flex items-center gap-1.5">
@@ -105,20 +106,20 @@ export const BeforeAfterComparison: FC<BeforeAfterComparisonProps> = ({ onCtaCli
             </button>
             <button
               onClick={() => setViewMode('after')}
-              className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                 viewMode === 'after'
                   ? 'bg-emerald-700 text-white shadow-sm'
-                  : 'text-[#64748B] hover:text-[#0A1128]'
+                  : 'text-[#475569] hover:text-[#0A1128]'
               }`}
             >
               Com a METRYS
             </button>
             <button
               onClick={() => setViewMode('before')}
-              className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                 viewMode === 'before'
                   ? 'bg-rose-700 text-white shadow-sm'
-                  : 'text-[#64748B] hover:text-[#0A1128]'
+                  : 'text-[#475569] hover:text-[#0A1128]'
               }`}
             >
               Sem a METRYS
@@ -126,8 +127,21 @@ export const BeforeAfterComparison: FC<BeforeAfterComparisonProps> = ({ onCtaCli
           </div>
         </div>
 
+        {/* Mobile Toggle for Detailed Scenario Cards */}
+        <div className="md:hidden mb-4">
+          <button
+            type="button"
+            onClick={() => setShowMobileCards((prev) => !prev)}
+            aria-expanded={showMobileCards}
+            className="w-full min-h-[44px] inline-flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs font-bold text-[#0A1128]"
+          >
+            <span>{showMobileCards ? 'Recolher comparativo detalhado' : 'Ver comparativo detalhado por cenário (4 áreas)'}</span>
+            <ChevronDown className={`w-4 h-4 transition-transform ${showMobileCards ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
+
         {/* Dynamic Comparison Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+        <div className={`${showMobileCards ? 'grid' : 'hidden md:grid'} grid-cols-1 lg:grid-cols-2 gap-6 mt-6 md:mt-8`}>
           <AnimatePresence mode="wait">
             {comparisonItems.map((item, index) => {
               const Icon = item.icon;
@@ -225,13 +239,13 @@ export const BeforeAfterComparison: FC<BeforeAfterComparisonProps> = ({ onCtaCli
           </AnimatePresence>
         </div>
 
-        {/* Semantic HTML Comparison Table */}
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-[#CBD5E1] shadow-sm">
-          <table className="w-full text-left border-collapse bg-white">
+        {/* Semantic HTML Comparison Table (Stacked cards on mobile, table on md+) */}
+        <div className="mt-8 md:mt-10 md:overflow-x-auto md:rounded-2xl md:border md:border-[#CBD5E1] md:shadow-sm">
+          <table className="block md:table w-full text-left border-collapse md:bg-white">
             <caption className="sr-only">
               Comparativo operacional entre operação manual sem a METRYS e operação integrada com a METRYS
             </caption>
-            <thead className="bg-[#0A1128] text-white">
+            <thead className="hidden md:table-header-group bg-[#0A1128] text-white">
               <tr>
                 <th scope="col" className="px-5 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider">
                   Dimensão Operacional
@@ -244,17 +258,23 @@ export const BeforeAfterComparison: FC<BeforeAfterComparisonProps> = ({ onCtaCli
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="block md:table-row-group space-y-4 md:space-y-0 md:divide-y md:divide-[#E2E8F0]">
               {comparisonItems.map((item) => (
-                <tr key={item.title} className="hover:bg-[#F8FAFC] transition-colors">
-                  <th scope="row" className="px-5 py-4 text-xs sm:text-sm font-bold text-[#0A1128] align-top">
+                <tr key={item.title} className="block md:table-row rounded-2xl md:rounded-none border border-[#CBD5E1] md:border-0 bg-white overflow-hidden shadow-sm md:shadow-none hover:bg-[#F8FAFC] transition-colors">
+                  <th scope="row" className="block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm font-black md:font-bold text-white md:text-[#0A1128] bg-[#0A1128] md:bg-transparent align-top">
                     {item.title}
                   </th>
-                  <td className="px-5 py-4 text-xs sm:text-sm text-[#475569] align-top">
+                  <td className="block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm text-[#475569] border-t border-[#E2E8F0] md:border-t-0 align-top">
+                    <span className="block md:hidden text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1">
+                      Sem a METRYS
+                    </span>
                     <span className="block font-semibold text-rose-800 mb-1">{item.before.metric}</span>
                     <span>{item.before.text}</span>
                   </td>
-                  <td className="px-5 py-4 text-xs sm:text-sm text-[#0A1128] align-top bg-emerald-50/40">
+                  <td className="block md:table-cell px-4 py-3 md:px-5 md:py-4 text-sm text-[#0A1128] border-t border-[#E2E8F0] md:border-t-0 align-top bg-emerald-50/40">
+                    <span className="block md:hidden text-[11px] font-bold uppercase tracking-wider text-emerald-800 mb-1">
+                      Com a METRYS
+                    </span>
                     <span className="block font-bold text-emerald-900 mb-1">{item.after.metric}</span>
                     <span className="text-[#334155]">{item.after.text}</span>
                   </td>
