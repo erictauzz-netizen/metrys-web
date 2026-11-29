@@ -39,6 +39,18 @@ const BLOG_ARTICLE_ROUTES = [
   '/blog/integracao-whatsapp-crm-erp-automacao-processos',
   '/blog/resultados-ia-automacao-construcao-civil-saude-comercio',
   '/blog/agentes-ia-voz-whatsapp-atendimento-b2b',
+  '/blog/anatel-stir-shaken-0303-nao-me-perturbe-agentes-voz-ia',
+  '/blog/integracao-totvs-protheus-whatsapp-api-rest-pedidos-nfe',
+  '/blog/emissao-automatica-nfe-nfse-whatsapp-crm-erp',
+  '/blog/lgpd-art-5-ii-art-11-dados-sensiveis-saude-biometria-voz-ia',
+  '/blog/crm-b2b-field-sales-vs-inside-sales-whatsapp-kanban',
+  '/blog/omie-bling-conciliacao-bancaria-automatica-whatsapp-erp',
+  '/blog/integracao-sap-rd-station-hubspot-atribuicao-receita',
+  '/blog/orquestracao-n8n-make-webhooks-assinados-retry-dlq',
+  '/blog/portais-b2b-sob-medida-react-node-postgresql-rbac-sem-lock-in',
+  '/blog/arquitetura-rag-corporativa-multi-tenant-guardrails-zero-data-leak',
+  '/blog/governanca-follow-up-b2b-whatsapp-oficial-sla-pipeline',
+  '/blog/whatsapp-business-calling-api-webrtc-voz-ia-b2b',
 ];
 
 const TOOL_ROUTES = [
@@ -1194,8 +1206,8 @@ async function run() {
             return Array.from(new Set(links.map((a) => a.getAttribute('href'))));
           });
           assert(
-            initialBlogLinks.length === 7,
-            `/blog expected 7 initial article links, got ${initialBlogLinks.length}`
+            initialBlogLinks.length === BLOG_ARTICLE_ROUTES.length,
+            `/blog expected ${BLOG_ARTICLE_ROUTES.length} initial article links, got ${initialBlogLinks.length}`
           );
 
           const filterButtons = await page.evaluate(() => {
@@ -1220,8 +1232,8 @@ async function run() {
             return Array.from(new Set(links.map((a) => a.getAttribute('href'))));
           });
           assert(
-            filteredLinks.length >= 1 && filteredLinks.length < 7,
-            `Pillar filter "${nonAllLabel}" expected 1..6 articles, got ${filteredLinks.length}`
+            filteredLinks.length >= 1 && filteredLinks.length < BLOG_ARTICLE_ROUTES.length,
+            `Pillar filter "${nonAllLabel}" expected 1..${BLOG_ARTICLE_ROUTES.length - 1} articles, got ${filteredLinks.length}`
           );
 
           await page.locator('main button', { hasText: allLabel }).first().click();
@@ -1230,8 +1242,8 @@ async function run() {
             return Array.from(new Set(links.map((a) => a.getAttribute('href'))));
           });
           assert(
-            restoredLinks.length === 7,
-            `Resetting filter "${allLabel}" expected 7 articles, got ${restoredLinks.length}`
+            restoredLinks.length === BLOG_ARTICLE_ROUTES.length,
+            `Resetting filter "${allLabel}" expected ${BLOG_ARTICLE_ROUTES.length} articles, got ${restoredLinks.length}`
           );
 
           // 3. Click first article -> /blog/...

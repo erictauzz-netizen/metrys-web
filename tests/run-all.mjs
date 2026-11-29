@@ -73,7 +73,7 @@ async function main() {
       args: ['tests/compliance-scan.mjs', ...complianceArgs],
     },
     {
-      label: '3/4 Phase 2 & 28-URL Crawl E2E Suite',
+      label: '3/4 Phase 2 & 40-URL Crawl E2E Suite',
       args: ['tests/e2e-phase2.mjs', ...e2eArgs],
     },
     {

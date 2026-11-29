@@ -7,7 +7,7 @@ A METRYS Tecnologia (https://metrys.com.br/) é uma empresa brasileira de tecnol
 - **Entidade Oficial:** METRYS Tecnologia — domínio oficial único `https://metrys.com.br/`.
 - **Sem Vínculo com Terceiros:** A METRYS Tecnologia não possui qualquer vínculo, afiliação ou parceria com `metry.cc`, `metries.com.br`, `metry.com.br` ou `metry.io`.
 
-## Mapa das 28 URLs Canônicas
+## Mapa das 40 URLs Canônicas
 
 ### Página Inicial e 4 Pilares de Solução
 - [Início — Ecossistema METRYS](https://metrys.com.br/): Visão geral do ecossistema B2B, comparativo operacional e diagnóstico técnico.
@@ -39,7 +39,7 @@ A METRYS Tecnologia (https://metrys.com.br/) é uma empresa brasileira de tecnol
 - [Política de Privacidade LGPD](https://metrys.com.br/privacidade): Regras de coleta, bases legais, cookies/GA4, retenção e canal de direitos do titular (Art. 18).
 - [Termos de Uso Corporativos](https://metrys.com.br/termos): Condições gerais, propriedade intelectual, escopo regulatório de voz/SIP e foro no Brasil.
 
-### Hub Editorial e 7 Artigos Técnicos (PT-BR)
+### Hub Editorial e 19 Artigos Técnicos (PT-BR)
 - [Blog Técnico METRYS](https://metrys.com.br/blog): Hub editorial sobre engenharia B2B, IA corporativa, Voz/ANATEL, ERPs e LGPD.
 - [Software Sob Medida vs. Ferramentas de Prateleira](https://metrys.com.br/blog/software-sob-medida-vs-ferramentas-prateleira-sem-lock-in): Como eliminar vendor lock-in com código-fonte 100% da contratante e MVP a partir de 30 a 45 dias úteis.
 - [IA Corporativa sob LGPD: Zero-Data-Leak e Voz](https://metrys.com.br/blog/ia-corporativa-lgpd-zero-data-leak-implantacao-assistida): RAG multi-tenant isolado, zero treino público, Art. 5º II e Art. 11 para dados sensíveis e voz, voiceprint desabilitado por padrão, DPA e NDA.
@@ -48,6 +48,18 @@ A METRYS Tecnologia (https://metrys.com.br/) é uma empresa brasileira de tecnol
 - [Integração WhatsApp, CRM e ERP](https://metrys.com.br/blog/integracao-whatsapp-crm-erp-automacao-processos): Webhooks HMAC, chaves de idempotência, dead-letter queue e conciliação para TOTVS, SAP, Omie e Bling.
 - [Arquiteturas Setoriais Tier B (Construção, Saúde e Comércio)](https://metrys.com.br/blog/resultados-ia-automacao-construcao-civil-saude-comercio): Topologias verificáveis sob governança CDC/CONAR e LGPD Art. 11, II, "f", com SLAs reais de engenharia.
 - [Agentes de IA de Voz e WhatsApp B2B: WebRTC, PTT, ANATEL e LGPD](https://metrys.com.br/blog/agentes-ia-voz-whatsapp-atendimento-b2b): Especificação completa dos 4 canais (Texto, PTT OGG/Opus, Calling API WebRTC e SIP/PSTN), STIR/SHAKEN, Res. 777/2025, Não Me Perturbe e LGPD.
+- [ANATEL STIR/SHAKEN, 0303, Res. 777/2025 e Não Me Perturbe em Voz IA](https://metrys.com.br/blog/anatel-stir-shaken-0303-nao-me-perturbe-agentes-voz-ia): Três políticas outbound (telemarketing_ativo, cobranca_cdc42, operacional_confirmacao), Origem Verificada, anti-robocall e higienização DNC em audit_logs.
+- [Integração TOTVS Protheus e WhatsApp via API REST](https://metrys.com.br/blog/integracao-totvs-protheus-whatsapp-api-rest-pedidos-nfe): Conexão bidirecional com SA1, SC5/SC6, SF2 e SE1 via REST oficial, HMAC-SHA256, idempotência, retry exponencial e DLQ em 5 a 15 dias úteis.
+- [Emissão Automática de NF-e e NFS-e via WhatsApp, CRM Kanban e ERP](https://metrys.com.br/blog/emissao-automatica-nfe-nfse-whatsapp-crm-erp): Gatilhos no Kanban e WhatsApp, validação fiscal prévia, idempotência, retry em oscilações da SEFAZ/prefeituras e entrega de DANFE/XML.
+- [LGPD Art. 5º II e Art. 11 em Voz IA e Saúde](https://metrys.com.br/blog/lgpd-art-5-ii-art-11-dados-sensiveis-saude-biometria-voz-ia): Vedação de Legítimo Interesse, tutela da saúde, voiceprint desabilitado por padrão, aviso prévio (Art. 6º VI / Art. 9º), AES-256, TLS 1.3/SRTP, NDA e DPA.
+- [CRM B2B: Field Sales vs. Inside Sales com WhatsApp Oficial e Kanban](https://metrys.com.br/blog/crm-b2b-field-sales-vs-inside-sales-whatsapp-kanban): Pipelines separados para vendas internas e externas, SLA < 2s no WhatsApp oficial, atribuição first-touch e sincronia com ERP.
+- [Omie, Bling API v3 e Conciliação Bancária Automática no WhatsApp](https://metrys.com.br/blog/omie-bling-conciliacao-bancaria-automatica-whatsapp-erp): Conectores JSON-RPC/REST e OAuth2 v3, boletos/Pix no WhatsApp, Open Finance/OFX, baixa automática de títulos e ROI simulável (fator 0,70).
+- [Integração SAP, RD Station e HubSpot com Atribuição Ponta a Ponta](https://metrys.com.br/blog/integracao-sap-rd-station-hubspot-atribuicao-receita): Service Layer OData v4 (B1) e S/4HANA com preservação de UTMs, landing_page e referrer até o faturamento, criação idempotente e retorno fiscal.
+- [Orquestração n8n, Make e APIs: Webhooks HMAC, Idempotência e DLQ](https://metrys.com.br/blog/orquestracao-n8n-make-webhooks-assinados-retry-dlq): Engenharia contra falhas silenciosas, validação HMAC-SHA256, backoff exponencial, Dead-Letter Queue e audit_logs com mascaramento PII.
+- [Portais B2B Sob Medida em React, Node.js e PostgreSQL sem Vendor Lock-in](https://metrys.com.br/blog/portais-b2b-sob-medida-react-node-postgresql-rbac-sem-lock-in): RBAC granular, isolamento multi-tenant, APIs documentadas com ERPs e IA, código-fonte 100% da contratante e MVP a partir de 30 a 45 dias úteis.
+- [Arquitetura RAG Corporativa Multi-Tenant: Guardrails e Zero-Data-Leak](https://metrys.com.br/blog/arquitetura-rag-corporativa-multi-tenant-guardrails-zero-data-leak): Particionamento vetorial por tenant, RBAC na recuperação, guardrails pré/pós-inferência, zero retenção para treino e resposta em 1,2s a 1,8s.
+- [Governança de Follow-up B2B no WhatsApp Oficial: SLA, Janela e Pipeline](https://metrys.com.br/blog/governanca-follow-up-b2b-whatsapp-oficial-sla-pipeline): SLA inicial em 1,2s a 1,8s na janela de 24 horas, templates aprovados pela Meta, regras de aging no Kanban, handoff com resumo e motivos de perda.
+- [WhatsApp Business Calling API: WebRTC, Opt-in e Voz IA de Baixa Latência](https://metrys.com.br/blog/whatsapp-business-calling-api-webrtc-voz-ia-b2b): Sinalização Graph API/SIP-TLS, WebRTC Opus sem ponte PSTN, opt-in in-chat, regra 4-strikes, pulsos de 6 segundos e P50 entre 900 ms e 1,7s.
 
 ## Canais Oficiais de Atendimento
 - Website: https://metrys.com.br/

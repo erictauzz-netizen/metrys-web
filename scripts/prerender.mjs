@@ -148,12 +148,23 @@ for (const route of routesToPrerender) {
       /\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i,
       '\n'
     );
+    if (
+      !/<meta\s+name="robots"\s+content="noindex,\s*follow"\s*\/?>/i.test(html) ||
+      /<link\s+rel="canonical"/i.test(html)
+    ) {
+      console.error('[prerender] Erro: dist/404.html falhou na asserção de noindex/sem canonical.');
+      process.exit(1);
+    }
   } else {
     // Substitui Canonical autorreferente
     html = html.replace(
       /<link\s+rel="canonical"\s+href="[^"]*"/i,
       () => `<link rel="canonical" href="${safeCanonicalAttr}"`
     );
+    if (!html.includes(`<link rel="canonical" href="${safeCanonicalAttr}"`)) {
+      console.error(`[prerender] Erro: canonical ausente em ${route} (${safeCanonicalAttr}).`);
+      process.exit(1);
+    }
     canonicalRoutes.push(meta);
   }
 
@@ -193,9 +204,35 @@ for (const route of routesToPrerender) {
   console.log(`[prerender] ✓ ${route} -> ${relativeTarget} (${sizeKb} KB)`);
 }
 
+// Validação de unicidade e quantidade mínima de rotas canônicas
+const seenCanonicals = new Set();
+const uniqueCanonicalRoutes = [];
+for (const meta of canonicalRoutes) {
+  if (seenCanonicals.has(meta.canonical)) {
+    console.error(`[prerender] Erro: <loc> duplicado detectado para ${meta.canonical}.`);
+    process.exit(1);
+  }
+  seenCanonicals.add(meta.canonical);
+  uniqueCanonicalRoutes.push(meta);
+}
+
+if (uniqueCanonicalRoutes.length < 40) {
+  console.error(
+    `[prerender] Erro: esperado >= 40 rotas canônicas, obtido ${uniqueCanonicalRoutes.length}.`
+  );
+  process.exit(1);
+}
+
+if (uniqueCanonicalRoutes.length !== routesToPrerender.length - 1) {
+  console.error(
+    `[prerender] Erro: contagem de rotas canônicas (${uniqueCanonicalRoutes.length}) diverge de PRERENDER_ROUTES - 1 (${routesToPrerender.length - 1}).`
+  );
+  process.exit(1);
+}
+
 // Gera e sincroniza public/sitemap.xml e dist/sitemap.xml automaticamente
 const todayIso = new Date().toISOString().slice(0, 10);
-const sitemapEntries = canonicalRoutes
+const sitemapEntries = uniqueCanonicalRoutes
   .map((meta) => {
     const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(meta.dateModified || '')
       ? meta.dateModified
@@ -226,10 +263,10 @@ const distSitemapPath = path.resolve(distDir, 'sitemap.xml');
 fs.writeFileSync(publicSitemapPath, sitemapXml, 'utf-8');
 fs.writeFileSync(distSitemapPath, sitemapXml, 'utf-8');
 console.log(
-  `[prerender] ✓ sitemap.xml sincronizado (${canonicalRoutes.length} URLs canônicas em public/sitemap.xml e dist/sitemap.xml).`
+  `[prerender] ✓ sitemap.xml sincronizado (${uniqueCanonicalRoutes.length} URLs canônicas em public/sitemap.xml e dist/sitemap.xml).`
 );
 
-// Verificação negativa de conformidade pós-render
+// Verificação negativa de conformidade pós-render e sincronia de llms.txt / llms-full.txt
 const complianceTargets = [
   ...renderedOutputs,
   { file: 'public/sitemap.xml', content: sitemapXml },
@@ -238,18 +275,37 @@ const complianceTargets = [
 
 for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
   const llmsDistPath = path.resolve(distDir, llmsFile);
-  if (fs.existsSync(llmsDistPath)) {
-    complianceTargets.push({
-      file: path.relative(rootDir, llmsDistPath),
-      content: fs.readFileSync(llmsDistPath, 'utf-8'),
-    });
+  if (!fs.existsSync(llmsDistPath)) {
+    console.error(`[prerender] Erro: arquivo obrigatório dist/${llmsFile} não encontrado.`);
+    process.exit(1);
   }
+  const llmsContent = fs.readFileSync(llmsDistPath, 'utf-8');
+  const missingUrls = uniqueCanonicalRoutes
+    .map((meta) => meta.canonical)
+    .filter((canonicalUrl) => !llmsContent.includes(canonicalUrl));
+  if (missingUrls.length > 0) {
+    console.error(`[prerender] Erro: dist/${llmsFile} não contém todas as URLs canônicas:`);
+    for (const missingUrl of missingUrls) {
+      console.error(`  - ausente: ${missingUrl}`);
+    }
+    process.exit(1);
+  }
+  complianceTargets.push({
+    file: path.relative(rootDir, llmsDistPath),
+    content: llmsContent,
+  });
 }
 
 const forbiddenPatterns = [
   { label: '[PREENCHER', regex: /\[PREENCHER/i },
   { label: 'comercial@', regex: /comercial@/i },
   { label: '"price": "0"', regex: /"price"\s*:\s*"0"/i },
+  { label: 'Grupo Nexus', regex: /\bGrupo\s+Nexus\b/i },
+  { label: 'Aliança', regex: /\bAlian[çc]a\b/i },
+  { label: 'Fontes & Associados', regex: /\bFontes\s*(?:&|&amp;|e)\s*Associados\b/i },
+  { label: 'CNPJ fictício', regex: /\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/ },
+  { label: 'INPI', regex: /\bINPI\b/i },
+  { label: 'BR INPI', regex: /\bBR\s*\d{2}\s*\d{4}\s*\d{6}(?:-\d)?\b/i },
 ];
 
 const complianceFailures = [];
@@ -268,7 +324,7 @@ if (complianceFailures.length > 0) {
   }
   process.exit(1);
 }
-console.log('[prerender] ✓ Verificação negativa de conformidade aprovada (0 ocorrências proibidas).');
+console.log('[prerender] ✓ Verificação negativa de conformidade e sincronia llms*.txt aprovada (0 ocorrências proibidas).');
 
 // Limpa pasta intermediária dist-ssr
 try {
