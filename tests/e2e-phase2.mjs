@@ -588,7 +588,12 @@ async function run() {
         }
         assert(org.telephone === '+55-71-99170-2563', `${route}: Organization.telephone mismatch: "${org.telephone}"`);
         assert(org.email === 'eric.barbosa@metrys.com.br', `${route}: Organization.email mismatch: "${org.email}"`);
-        assert(Array.isArray(org.sameAs) && org.sameAs.length === 0, `${route}: Organization.sameAs must be []`);
+        assert(
+          Array.isArray(org.sameAs) &&
+            org.sameAs.includes('https://share.google/8FYoChkl3Slb0Iyyy') &&
+            org.sameAs.every((u) => typeof u === 'string' && /^https:\/\//.test(u)),
+          `${route}: Organization.sameAs must contain verified HTTPS profile URLs including GBP`
+        );
 
         if (!options.smoke && route === '/blog') {
           const collectionPage = graphNodes.find((node) => hasType(node, 'CollectionPage'));

@@ -8,7 +8,7 @@
 
 ## 2. Perfis Oficiais Prioritários (Para habilitar `sameAs` e Knowledge Graph)
 - [ ] **LinkedIn Company Page** (`METRYS Tecnologia`) com site `https://metrys.com.br`, descrição dos 4 pilares e vínculo com os fundadores/engenheiros *(impacto alto no Bing e ChatGPT Search)*.
-- [ ] **Google Business Profile (GBP)** como *Service Area Business* (Brasil) ou endereço comercial, categoria *"Empresa de software"*, WhatsApp `+55 (71) 99170-2563` e link `https://metrys.com.br` *(impacto alto no Google Brasil e Gemini)*.
+- [x] **Google Business Profile (GBP)** publicado e verificado (`https://share.google/8FYoChkl3Slb0Iyyy`, `kgmid=/g/11_0q1c56b`) — integrado em `ENTITY_CONFIG.socials` (`sameAs`).
 - [ ] **YouTube (`@metrys_tecnologia`)**: 6 vídeos curtos de demonstração (CRM, IA WhatsApp/Voz, TOTVS/Omie, Sob Medida, LGPD) com transcrição em PT-BR + futura adição de `VideoObject`.
 - [ ] **GitHub Organization (`metrys-tecnologia`)**: 2–3 repositórios utilitários abertos (ex.: blueprint de webhook HMAC/LGPD, conector n8n, guia RAG Zero-Data-Leak) apontando para `https://metrys.com.br`.
 
