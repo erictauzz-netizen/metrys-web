@@ -34,7 +34,9 @@ export const ENTITY_CONFIG: EntityConfig = {
     country: 'BR',
     locality: 'Brasil',
   },
-  socials: [], // Em conformidade com Google 2026: sameAs vazio até os perfis estarem indexados
+  socials: [
+    'https://share.google/8FYoChkl3Slb0Iyyy', // Google Business Profile oficial (kgmid=/g/11_0q1c56b) — HTTP 200 verificado
+  ],
   gaMeasurementId: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GA_MEASUREMENT_ID) || '',
   slas: {
     crmOnboarding: '5 a 15 dias úteis',

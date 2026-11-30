@@ -197,7 +197,12 @@ async function run() {
 
           const org = audit.graphNodes.find((n) => hasType(n, 'Organization'));
           assert(org, `${route}: missing Organization in JSON-LD @graph`);
-          assert(Array.isArray(org.sameAs) && org.sameAs.length === 0, `${route}: Organization.sameAs must be []`);
+          assert(
+            Array.isArray(org.sameAs) &&
+              org.sameAs.includes('https://share.google/8FYoChkl3Slb0Iyyy') &&
+              org.sameAs.every((u) => typeof u === 'string' && /^https:\/\//.test(u)),
+            `${route}: Organization.sameAs must contain verified HTTPS profile URLs including GBP`
+          );
           assert(
             org.publishingPrinciples === 'https://metrys.com.br/seguranca-lgpd',
             `${route}: Organization.publishingPrinciples mismatch`
